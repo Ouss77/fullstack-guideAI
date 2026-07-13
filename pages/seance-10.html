@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Séance 10 / 15 — React — les données externes. Niveau Intermédiaire · 2h de pratique · Semaine 5 — React en profondeur.">
+<meta property="og:title" content="Séance 10 — React — les données externes">
+<meta property="og:description" content="Séance 10 / 15 — React — les données externes. Niveau Intermédiaire · 2h de pratique · Semaine 5 — React en profondeur.">
+<meta property="og:type" content="article">
+<title>Séance 10 — React — les données externes — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="seance-10" data-root="../" class="has-hero">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Séance 10 · Intermédiaire</span>
+    </div>
+    <div class="wrap">
+      <div class="lesson-hero" style="--mod:var(--c-react)">
+        <div class="lh-breadcrumb"><a href="../index.html">Accueil</a> › <a href="../index.html#programme">Semaine 5 — React en profondeur</a> › Séance 10</div>
+        <h1>React — les données externes</h1>
+        <div class="lh-meta">
+          <span class="lh-chip"><b>Séance 10</b> / 15</span>
+          <span class="lh-chip">Pratique : <b>2h</b></span>
+          <span class="lh-chip">Lecture : <b>~5 min</b></span>
+          <span class="lh-chip diff-intermediaire">Niveau : <b>Intermédiaire</b></span>
+        </div>
+        <div class="lh-prereq"><b>Prérequis</b>Séance 9 (l'état).</div>
+        <div class="lh-objectives"><b>À la fin de cette séance, vous saurez</b><ul><li>Lire async/await et try/catch avec l'image du restaurant</li><li>Utiliser useEffect pour charger les données au démarrage</li><li>Reconnaître et expliquer le trio data / loading / error</li><li>Vérifier chaque requête dans l'onglet Network</li></ul></div>
+      </div>
+      <section class="session" id="s10" style="--mod:var(--c-react)">
+  <div class="session-head">
+    <span class="session-num">SÉANCE 10</span>
+    <h2>React — les données externes (useEffect & fetch)</h2>
+    <span class="session-dur">2h</span>
+  </div>
+  <div class="session-body">
+    <div class="essentiel"><strong>Le minimum à comprendre</strong>
+    Comment une application va chercher ses données ailleurs (une API), et le trio d'états que l'IA écrit dans toutes ses applications : <code>data / loading / error</code> (les données / le chargement / l'erreur). L'asynchrone est vu comme un <b>concept</b> simple : on attend une réponse qui vient du réseau.</div>
+
+    <div class="analogie"><strong>L'image mentale — la commande au restaurant</strong>
+    <code>fetch</code> = passer commande en cuisine. <code>await</code> = "je continue quand le plat arrive" (sans bloquer toute la salle pendant l'attente). Pendant ce temps, l'écran affiche "Chargement…" (<code>loading</code>). Si la cuisine est fermée : message d'erreur (<code>error</code>). Le plat arrive : on l'affiche (<code>data</code>). Ces trois états expliquent 90% du code écrit autour d'un fetch.</div>
+
+    <h3 id="deroule">Déroulé</h3>
+    <table>
+      <tr><th>Durée</th><th>Contenu</th></tr>
+      <tr><td class="t">25 min</td><td><b>L'asynchrone en un schéma</b> — pourquoi on ne peut pas "attendre sur place" une réponse réseau (la page gèlerait). Lire <code>async/await</code> : les deux seuls mots à connaître. Et <code>try/catch</code> : le plan B quand la commande échoue. Lecture d'une fonction de chargement complète, ligne par ligne.</td></tr>
+      <tr><td class="t">25 min</td><td><b>useEffect pour charger au démarrage</b> — la seule utilisation à maîtriser : <code>useEffect(() => { charger() }, [])</code> = "quand l'écran s'affiche, va chercher les données". Le rôle du <code>[]</code> à la fin (= une seule fois, au démarrage). Le piège de la boucle infinie : savoir le reconnaître quand il arrive.</td></tr>
+      <tr><td class="t">25 min</td><td><b>Le trio universel</b> — lecture ligne à ligne d'un composant complet écrit par une IA : trois <code>useState</code> (data, loading, error), un chargement, trois affichages possibles. Vous reverrez ce motif dans toutes les applications de votre vie.</td></tr>
+      <tr><td class="t">45 min</td><td><b>Atelier</b> — brancher un composant sur une vraie API publique (la météo de votre ville avec Open-Meteo, ou des données de test avec JSONPlaceholder) : le chargement, l'erreur simulée (on coupe le wifi !), l'affichage. Chaque requête est observée dans l'onglet Network, et reliée à la ligne de code qui l'a envoyée.</td></tr>
+    </table>
+
+    <h3 id="exercices">Exercices</h3>
+    <ol class="exos">
+      <li><strong>Network en direct <span class="tag solo">Solo</span></strong>
+        <em>1) Déclencher le fetch. 2) Ouvrir l'onglet Network et retrouver la requête. 3) Noter : l'URL appelée, le code de statut, le JSON reçu. 4) Pointer dans le code la ligne qui a envoyé cette requête.</em></li>
+      <li><strong>Provoquer l'erreur <span class="tag solo">Solo</span></strong>
+        <em>1) Casser volontairement l'URL de l'API (ajouter une faute). 2) Lire calmement le message d'erreur dans la console. 3) Vérifier que l'écran affiche le bon message d'erreur. S'entraîner à l'échec quand rien n'est grave.</em></li>
+      <li><strong>Un widget utile <span class="tag ia">Avec IA</span></strong>
+        <em>Ajouter à votre application un petit bloc alimenté par une API publique de votre choix (météo, taux de change, citation du jour…), avec le trio complet : chargement, erreur, données.</em></li>
+      <li><strong>Le bouton Réessayer <span class="tag ia">Avec IA</span> <span class="tag maison">Maison</span></strong>
+        <em>Faire ajouter un bouton "Réessayer" qui relance le chargement en cas d'erreur. Puis relire : comment le clic redéclenche-t-il le fetch ?</em></li>
+      <li><strong>Le surligneur <span class="tag solo">Solo</span> <span class="tag maison">Maison</span></strong>
+        <em>Sur un composant de chargement fourni (environ 60 lignes) : surligner en trois couleurs les parties data / loading / error, et écrire une phrase par partie.</em></li>
+    </ol>
+
+    <div class="ia-box"><strong>Réflexe IA de la séance</strong>Copier l'erreur réseau complète de la console et demander : <i>« Voici l'erreur, voici mon code, voici ce que j'ai déjà essayé. Quelles sont les causes possibles, de la plus probable à la moins probable ? »</i></div>
+    <div class="livrable"><b>Livrables :</b> un widget branché sur une API publique, avec chargement et gestion d'erreur · le schéma du trio data/loading/error annoté de votre main.</div>
+
+    <div class="pitfalls"><strong>Pièges de débutant — à éviter cette semaine</strong><ul><li>Oublier await devant fetch : on lit la commande au lieu du plat.</li><li>Écrire un useEffect sans le [] final : le chargement tourne en boucle infinie.</li><li>Ne pas gérer le cas d'erreur : l'application reste bloquée sur « Chargement… » pour toujours.</li></ul></div><div class="lesson-prompt"><div class="lesson-prompt-head">Prompt IA de la séance — à copier tel quel</div><div class="lesson-prompt-text">Voici l&#x27;erreur de ma console : [coller le message complet]. Voici mon code : [coller]. Voici ce que j&#x27;ai déjà essayé : [décrire]. Donne-moi les causes possibles, de la plus probable à la moins probable.</div></div>
+    <div class="memo">
+      <div class="memo-title">Mémo de la séance — appeler une API</div>
+      <table>
+        <tr><td>const res = await fetch(url)</td><td>Envoyer la demande et attendre la réponse.</td></tr>
+        <tr><td>const data = await res.json()</td><td>Transformer la réponse en tableau d'objets utilisable.</td></tr>
+        <tr><td>async function charger() { ... }</td><td>Le mot async autorise l'utilisation de await dedans.</td></tr>
+        <tr><td>try { ... } catch (err) { ... }</td><td>Le plan B si la demande échoue.</td></tr>
+        <tr><td>useEffect(() => { charger() }, [])</td><td>Charger les données quand l'écran s'affiche (une fois).</td></tr>
+        <tr><td>data / loading / error</td><td>Le trio : les données / "ça charge" / "ça a échoué".</td></tr>
+        <tr><td>Onglet Network</td><td>La preuve : voir la requête partir et la réponse revenir.</td></tr>
+      </table>
+    </div>
+
+    <div class="oto">
+      <strong>Questions one-to-one (validation orale)</strong>
+      <ol>
+        <li>Explique-moi fetch et await avec l'image du restaurant.</li>
+        <li>À quoi servent les trois états data, loading et error ?</li>
+        <li>Que veut dire le <code>[]</code> à la fin du useEffect ?</li>
+        <li>L'écran reste bloqué sur "Chargement…" : quelles sont les deux premières choses que tu vérifies ?</li>
+      </ol>
+      <p>Si vous savez répondre aux 4 questions sans hésiter, la séance est acquise.</p>
+    </div>
+  </div>
+</section>
+<div class="complete-wrap" id="complete-slot"></div>
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

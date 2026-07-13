@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Séance 13 / 15 — Fullstack — les trois couches. Niveau Avancé · 2h de pratique · Semaine 7 — Assembler &amp; fiabiliser.">
+<meta property="og:title" content="Séance 13 — Fullstack — les trois couches">
+<meta property="og:description" content="Séance 13 / 15 — Fullstack — les trois couches. Niveau Avancé · 2h de pratique · Semaine 7 — Assembler &amp; fiabiliser.">
+<meta property="og:type" content="article">
+<title>Séance 13 — Fullstack — les trois couches — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="seance-13" data-root="../" class="has-hero">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Séance 13 · Avancé</span>
+    </div>
+    <div class="wrap">
+      <div class="lesson-hero" style="--mod:var(--c-node)">
+        <div class="lh-breadcrumb"><a href="../index.html">Accueil</a> › <a href="../index.html#programme">Semaine 7 — Assembler & fiabiliser</a> › Séance 13</div>
+        <h1>Fullstack — les trois couches</h1>
+        <div class="lh-meta">
+          <span class="lh-chip"><b>Séance 13</b> / 15</span>
+          <span class="lh-chip">Pratique : <b>2h</b></span>
+          <span class="lh-chip">Lecture : <b>~5 min</b></span>
+          <span class="lh-chip diff-avance">Niveau : <b>Avancé</b></span>
+        </div>
+        <div class="lh-prereq"><b>Prérequis</b>Séances 9-12 (React avec état + API branchée sur Atlas).</div>
+        <div class="lh-objectives"><b>À la fin de cette séance, vous saurez</b><ul><li>Brancher votre React sur votre propre API</li><li>Provoquer, comprendre et résoudre l'erreur CORS</li><li>Suivre une action de bout en bout à travers les trois couches</li><li>Localiser une panne par couche, preuve à l'appui, avant de corriger</li></ul></div>
+      </div>
+      <section class="session" id="s13" style="--mod:var(--c-node)">
+  <div class="session-head">
+    <span class="session-num">SÉANCE 13</span>
+    <h2>Fullstack — assembler les trois couches</h2>
+    <span class="session-dur">2h</span>
+  </div>
+  <div class="session-body">
+    <div class="essentiel"><strong>Le minimum à comprendre</strong>
+    Le moment où le schéma du restaurant devient réel : votre React (la salle) parle à votre Express (la cuisine) qui parle à votre MongoDB (le garde-manger). À maîtriser : suivre une action de bout en bout à travers les trois couches — car c'est comme ça qu'on trouve <i>où</i> un bug se cache.</div>
+
+    <div class="analogie"><strong>L'image mentale — suivre le colis</strong>
+    Un clic sur "Ajouter" = un colis expédié, qu'on peut suivre à chaque étape : le formulaire React l'emballe → l'onglet Network montre son départ (POST) → la route Express le reçoit (<code>req.body</code>) → Mongoose le range dans Atlas → la réponse revient → l'état se met à jour → l'écran l'affiche. Un bug = un colis perdu. Déboguer = trouver à quelle étape il s'est perdu.</div>
+
+    <h3 id="deroule">Déroulé</h3>
+    <table>
+      <tr><th>Durée</th><th>Contenu</th></tr>
+      <tr><td class="t">15 min</td><td><b>L'architecture au complet</b> — le schéma des trois couches avec les ports (React :5173, Express :3000, Atlas dans le cloud), deux terminaux ouverts côte à côte, qui parle à qui et dans quel ordre. On met à jour le dessin de la séance 1 : la boucle est bouclée.</td></tr>
+      <tr><td class="t">15 min</td><td><b>CORS</b> — provoquer la fameuse erreur exprès, la lire calmement dans la console, comprendre pourquoi le navigateur bloque (c'est une protection, pas un bug), et la résoudre avec le package <code>cors</code>. Vous la reverrez toute votre vie : autant en faire une vieille connaissance.</td></tr>
+      <tr><td class="t">50 min</td><td><b>Le branchement guidé</b> — avec la boucle IA : remplacer les données locales de votre React par des appels à VOTRE API. D'abord lister et ajouter, puis supprimer et modifier. Après chaque opération : double vérification dans Network ET dans Atlas — on croit les preuves, pas les impressions.</td></tr>
+      <tr><td class="t">40 min</td><td><b>Atelier "suivre le colis"</b> — pour une action donnée : pointer avec le doigt les 7 étapes du trajet, dans le code et dans les outils. Puis le jeu du diagnostic : le formateur casse discrètement une étape (URL fausse, route en panne, champ renommé), et vous localisez la panne AVANT de demander la correction à l'IA. Trois pannes, de plus en plus difficiles.</td></tr>
+    </table>
+
+    <h3 id="exercices">Exercices</h3>
+    <ol class="exos">
+      <li><strong>Bout en bout <span class="tag solo">Solo</span></strong>
+        <em>1) Ajouter un élément depuis l'interface. 2) Le retrouver dans l'onglet Network (la requête POST). 3) Le voir passer dans la console du serveur. 4) Le retrouver dans Atlas. Trois preuves du même événement.</em></li>
+      <li><strong>Où est la panne ? <span class="tag solo">Solo</span></strong>
+        <em>Trois pannes préparées, une par couche (frontend, API, base). Pour chacune : 1) dire dans quelle couche elle se trouve. 2) Montrer la preuve (l'erreur console, le statut Network, la donnée absente d'Atlas). Seulement APRÈS : corriger.</em></li>
+      <li><strong>Compléter le CRUD <span class="tag ia">Avec IA</span></strong>
+        <em>Qu'est-ce qui manque à votre application ? Modifier un élément ? Le marquer comme fait ? 1) L'écrire précisément. 2) Le demander avec les 4 ingrédients. 3) Relire, tester, commiter.</em></li>
+      <li><strong>Le double contrôle <span class="tag maison">Maison</span></strong>
+        <em>Remplir un tableau de recette pour vos 4 opérations : | Action testée | Requête vue dans Network ? | Donnée vérifiée dans Atlas ? | OK ? |. Une ligne par opération (créer, lire, modifier, supprimer).</em></li>
+      <li><strong>Expliquer à quelqu'un <span class="tag maison">Maison</span></strong>
+        <em>Écrire (ou enregistrer) une explication de 2 minutes : "que se passe-t-il quand je clique sur Ajouter ?". Si l'explication sort sans hésiter, la séance est acquise.</em></li>
+    </ol>
+
+    <div class="livrable"><b>Livrables :</b> l'application fullstack complète qui fonctionne en local, de l'écran jusqu'à la base · le tableau de recette des 4 opérations rempli · le schéma d'architecture final à jour.</div>
+
+    <div class="pitfalls"><strong>Pièges de débutant — à éviter cette semaine</strong><ul><li>N'ouvrir qu'un seul terminal : il en faut deux (React ET Express) qui tournent en même temps.</li><li>Accuser une couche sans preuve : Network, console serveur et Atlas donnent chacun leur témoignage.</li><li>Corriger au hasard avant d'avoir localisé la panne — c'est le contraire de la méthode.</li></ul></div><div class="lesson-prompt"><div class="lesson-prompt-head">Prompt IA de la séance — à copier tel quel</div><div class="lesson-prompt-text">Mon frontend React (port 5173) n&#x27;arrive pas à parler à mon API Express (port 3000). Voici l&#x27;erreur : [coller]. Explique-moi ce qu&#x27;est CORS et comment le résoudre proprement côté serveur.</div></div>
+    <div class="memo">
+      <div class="memo-title">Mémo de la séance — les trois couches</div>
+      <table>
+        <tr><td>React — port 5173</td><td>La salle : l'interface dans le navigateur.</td></tr>
+        <tr><td>Express — port 3000</td><td>La cuisine : l'API sur votre machine.</td></tr>
+        <tr><td>MongoDB Atlas — cloud</td><td>Le garde-manger : les données, pour de bon.</td></tr>
+        <tr><td>Erreur CORS</td><td>Le navigateur bloque un appel entre deux adresses → package cors côté serveur.</td></tr>
+        <tr><td>Le trajet du colis (7 étapes)</td><td>Formulaire → requête → route → Mongoose → Atlas → réponse → état → écran.</td></tr>
+        <tr><td>Vérifier une écriture</td><td>Network (la requête est partie) + Atlas (la donnée est arrivée).</td></tr>
+      </table>
+    </div>
+
+    <div class="oto">
+      <strong>Questions one-to-one (validation orale)</strong>
+      <ol>
+        <li>Raconte-moi le trajet complet d'un clic sur "Ajouter", étape par étape.</li>
+        <li>C'est quoi l'erreur CORS, et comment on la résout ?</li>
+        <li>La donnée ne s'affiche pas : comment décides-tu si le problème est côté React, côté Express ou côté base ?</li>
+        <li>Pourquoi le navigateur ne parle-t-il jamais directement à la base de données ?</li>
+      </ol>
+      <p>Si vous savez répondre aux 4 questions sans hésiter, la séance est acquise.</p>
+    </div>
+  </div>
+</section>
+<div class="complete-wrap" id="complete-slot"></div>
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

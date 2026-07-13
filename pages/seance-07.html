@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Séance 07 / 15 — Développer avec les agents IA. Niveau Intermédiaire · 2h de pratique · Semaine 4 — Le cœur de la méthode.">
+<meta property="og:title" content="Séance 07 — Développer avec les agents IA">
+<meta property="og:description" content="Séance 07 / 15 — Développer avec les agents IA. Niveau Intermédiaire · 2h de pratique · Semaine 4 — Le cœur de la méthode.">
+<meta property="og:type" content="article">
+<title>Séance 07 — Développer avec les agents IA — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="seance-07" data-root="../" class="has-hero">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Séance 07 · Intermédiaire</span>
+    </div>
+    <div class="wrap">
+      <div class="lesson-hero" style="--mod:var(--c-ia)">
+        <div class="lh-breadcrumb"><a href="../index.html">Accueil</a> › <a href="../index.html#programme">Semaine 4 — Le cœur de la méthode</a> › Séance 07</div>
+        <h1>Développer avec les agents IA</h1>
+        <div class="lh-meta">
+          <span class="lh-chip"><b>Séance 07</b> / 15</span>
+          <span class="lh-chip">Pratique : <b>2h</b></span>
+          <span class="lh-chip">Lecture : <b>~5 min</b></span>
+          <span class="lh-chip diff-intermediaire">Niveau : <b>Intermédiaire</b></span>
+        </div>
+        <div class="lh-prereq"><b>Prérequis</b>Séance 3 (rituel Git) et séance 6 (découpage d'une application).</div>
+        <div class="lh-objectives"><b>À la fin de cette séance, vous saurez</b><ul><li>Écrire un prompt avec les 4 ingrédients (contexte, objectif, contraintes, format)</li><li>Appliquer la boucle sécurisée en 6 étapes sur une vraie fonctionnalité</li><li>Détecter une hallucination (fonction inventée) avant de l'utiliser</li><li>Choisir le bon outil : Claude/ChatGPT, Cursor ou Copilot selon la tâche</li></ul></div>
+      </div>
+      <section class="session" id="s7" style="--mod:var(--c-ia)">
+  <div class="session-head">
+    <span class="session-num">SÉANCE 07</span>
+    <h2>Développer avec les agents IA — la méthode</h2>
+    <span class="session-dur">2h</span>
+  </div>
+  <div class="session-body">
+    <div class="essentiel"><strong>Le minimum à comprendre</strong>
+    La séance la plus importante de la formation. On y apprend le <b>métier de chef de projet d'une IA</b> : choisir le bon outil, écrire des demandes précises, avancer par petites étapes, relire et tester chaque livraison. Cette séance est un atelier pratique. Le <a href="chapitre-ia.html">chapitre de référence</a> en fin de guide contient tous les modèles de prompts à réutiliser à vie.</div>
+
+    <div class="analogie"><strong>L'image mentale — le développeur junior brillant mais étourdi</strong>
+    L'IA est un développeur très rapide, qui connaît tous les outils par cœur et ne se vexe jamais… mais qui oublie le contexte, invente parfois des choses avec un aplomb parfait, et fait exactement ce qu'on lui demande — même quand la demande est mauvaise. On ne lui dit pas « fais-moi une application ». On lui donne des petites missions précises, une par une, et on relit chaque livraison.</div>
+
+    <h3 id="deroule">Déroulé</h3>
+    <table>
+      <tr><th>Durée</th><th>Contenu</th></tr>
+      <tr><td class="t">20 min</td><td><b>Le paysage des outils</b> — ChatGPT et Claude (pour discuter : concevoir, expliquer, déboguer), Cursor (l'éditeur avec l'IA intégrée, qui voit tout le projet et modifie plusieurs fichiers), GitHub Copilot (les suggestions pendant qu'on tape). Quel outil pour quelle tâche : démonstration des quatre sur le même besoin.</td></tr>
+      <tr><td class="t">25 min</td><td><b>L'art du prompt</b> — les 4 ingrédients d'une bonne demande : le contexte (mon projet, mes technologies, mon niveau), un objectif précis (une seule chose à la fois), des contraintes (ne pas toucher au reste, rester simple), et le format attendu (le plan d'abord). Comparaison en direct : un prompt flou contre le même besoin bien formulé — la différence saute aux yeux.</td></tr>
+      <tr><td class="t">25 min</td><td><b>La boucle de travail sécurisée</b> — le cycle complet, affiché au mur jusqu'à la fin de la formation : (1) commit → (2) demander UNE petite chose → (3) lire le diff → (4) tester dans le navigateur → (5) comprendre (sinon, demander une explication) → (6) commit. Jamais deux fonctionnalités dans la même demande. Jamais de commit sans compréhension.</td></tr>
+      <tr><td class="t">40 min</td><td><b>Atelier Cursor en conditions réelles</b> — sur le projet fil rouge : ajouter une vraie fonctionnalité de bout en bout avec la boucle complète. Chacun pratique les 4 types de demandes : nouvelle fonctionnalité, explication, refactoring, correction de bug.</td></tr>
+      <tr><td class="t">10 min</td><td><b>La règle d'or</b> — <i>« Je ne commite jamais du code que je ne saurais pas expliquer. »</i> Discussion : pourquoi copier sans comprendre coûte toujours plus cher plus tard.</td></tr>
+    </table>
+
+    <h3 id="exercices">Exercices</h3>
+    <ol class="exos">
+      <li><strong>Le même besoin, deux prompts <span class="tag ia">Avec IA</span></strong>
+        <em>1) Écrire une demande volontairement floue (exemple : "ajoute un filtre"). 2) Réécrire la même demande avec les 4 ingrédients. 3) Envoyer les deux à l'IA. 4) Comparer les deux réponses et lister 3 différences.</em></li>
+      <li><strong>Chasse à l'invention <span class="tag solo">Solo</span></strong>
+        <em>3 réponses d'IA sont fournies. Une seule contient une invention crédible (une fonction qui n'existe pas, une propriété inventée). La trouver — et retenir le réflexe : vérifier dans la documentation officielle avant de faire confiance.</em></li>
+      <li><strong>La boucle complète en autonomie <span class="tag ia">Avec IA</span></strong>
+        <em>Ajouter une fonctionnalité au choix à votre projet en respectant les 6 étapes de la boucle. Le formateur vérifie votre historique Git (le commit avant, le commit après), pas seulement le résultat à l'écran.</em></li>
+      <li><strong>Le plan d'abord <span class="tag ia">Avec IA</span> <span class="tag maison">Maison</span></strong>
+        <em>Pour la prochaine fonctionnalité de votre application : 1) demander SEULEMENT le plan (pas le code). 2) Lire le plan et poser une question dessus. 3) Faire ajuster le plan. 4) Demander alors le code de la première étape seulement.</em></li>
+      <li><strong>L'interview croisée <span class="tag maison">Maison</span></strong>
+        <em>Poser la même question technique à Claude ET à ChatGPT. Comparer les deux réponses. Noter les différences. Leçon : ne jamais dépendre d'une seule source.</em></li>
+    </ol>
+
+    <div class="livrable"><b>Livrables :</b> une fonctionnalité livrée avec la boucle complète (l'historique Git en est la preuve) · votre fiche personnelle des 4 ingrédients · la boucle affichée à côté de votre écran.</div>
+
+    <div class="note"><strong>Avant d'installer Cursor</strong>Les outils IA ont des versions gratuites avec quotas et des versions payantes. Pour ne pas être bloqué en pleine séance, consultez l'annexe <a href="outils-budget.html">Outils IA — budget & alternatives</a> : quotas, prix, plan B gratuit.</div><div class="pitfalls"><strong>Pièges de débutant — à éviter cette semaine</strong><ul><li>Demander plusieurs choses dans le même prompt : une demande = UNE fonctionnalité.</li><li>Cliquer « tout accepter » dans Cursor sans lire le diff.</li><li>Faire confiance à une fonction ou une bibliothèque jamais vue sans vérifier qu'elle existe.</li><li>Sauter le commit d'avant parce que « c'est une petite modification ».</li></ul></div><div class="lesson-prompt"><div class="lesson-prompt-head">Prompt IA de la séance — à copier tel quel</div><div class="lesson-prompt-text">Contexte : [mon projet, mes technologies, mon niveau]. Je veux ajouter : [UNE fonctionnalité précise]. Contraintes : ne modifie que [fichier], garde le style existant, reste simple. Donne-moi d&#x27;abord ton plan en 3-4 étapes pour que je le valide — pas de code avant mon accord.</div></div>
+    <div class="memo">
+      <div class="memo-title">Mémo de la séance — la méthode IA</div>
+      <table>
+        <tr><td>Les 4 ingrédients du prompt</td><td>Contexte + objectif précis + contraintes + format attendu.</td></tr>
+        <tr><td>La boucle en 6 étapes</td><td>Commit → demander UNE chose → lire le diff → tester → comprendre → commit.</td></tr>
+        <tr><td>« Le plan d'abord »</td><td>Pour toute grosse demande : valider le plan avant le code.</td></tr>
+        <tr><td>Claude / ChatGPT</td><td>Discuter : concevoir, expliquer, déboguer.</td></tr>
+        <tr><td>Cursor</td><td>L'éditeur avec IA : modifications sur tout le projet, à relire fichier par fichier.</td></tr>
+        <tr><td>Copilot</td><td>Suggestions pendant la frappe. Attention au Tab automatique.</td></tr>
+        <tr><td>La règle d'or</td><td>Ne jamais commiter du code qu'on ne saurait pas expliquer.</td></tr>
+      </table>
+    </div>
+
+    <div class="oto">
+      <strong>Questions one-to-one (validation orale)</strong>
+      <ol>
+        <li>Récite-moi les 6 étapes de la boucle de travail avec l'IA.</li>
+        <li>Quels sont les 4 ingrédients d'un bon prompt ? Donne un exemple avec ton projet.</li>
+        <li>Pourquoi demande-t-on le plan avant le code ?</li>
+        <li>L'IA te propose une fonction que tu n'as jamais vue : que fais-tu avant de l'utiliser ?</li>
+      </ol>
+      <p>Si vous savez répondre aux 4 questions sans hésiter, la séance est acquise.</p>
+    </div>
+  </div>
+</section>
+<div class="complete-wrap" id="complete-slot"></div>
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

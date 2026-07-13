@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Séance 02 / 15 — HTML &amp; CSS — lire et modifier. Niveau Débutant · 2h de pratique · Semaine 1 — Fondations.">
+<meta property="og:title" content="Séance 02 — HTML &amp; CSS — lire et modifier">
+<meta property="og:description" content="Séance 02 / 15 — HTML &amp; CSS — lire et modifier. Niveau Débutant · 2h de pratique · Semaine 1 — Fondations.">
+<meta property="og:type" content="article">
+<title>Séance 02 — HTML &amp; CSS — lire et modifier — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="seance-02" data-root="../" class="has-hero">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Séance 02 · Débutant</span>
+    </div>
+    <div class="wrap">
+      <div class="lesson-hero" style="--mod:var(--c-html)">
+        <div class="lh-breadcrumb"><a href="../index.html">Accueil</a> › <a href="../index.html#programme">Semaine 1 — Fondations</a> › Séance 02</div>
+        <h1>HTML &amp; CSS — lire et modifier</h1>
+        <div class="lh-meta">
+          <span class="lh-chip"><b>Séance 02</b> / 15</span>
+          <span class="lh-chip">Pratique : <b>2h</b></span>
+          <span class="lh-chip">Lecture : <b>~5 min</b></span>
+          <span class="lh-chip diff-debutant">Niveau : <b>Débutant</b></span>
+        </div>
+        <div class="lh-prereq"><b>Prérequis</b>Séance 1 (outils installés, DevTools découverts).</div>
+        <div class="lh-objectives"><b>À la fin de cette séance, vous saurez</b><ul><li>Reconnaître les balises HTML courantes et le plan d'une page</li><li>Localiser n'importe quel élément avec l'inspecteur en moins d'une minute</li><li>Modifier une couleur, une taille ou un espacement sans rien casser</li><li>Expliquer la différence entre margin et padding</li></ul></div>
+      </div>
+      <section class="session" id="s2" style="--mod:var(--c-html)">
+  <div class="session-head">
+    <span class="session-num">SÉANCE 02</span>
+    <h2>HTML & CSS — savoir lire et modifier</h2>
+    <span class="session-dur">2h</span>
+  </div>
+  <div class="session-body">
+    <div class="essentiel"><strong>Le minimum à comprendre</strong>
+    L'IA écrit très bien le HTML et le CSS. Votre travail est différent : <b>reconnaître</b> la structure d'une page, <b>trouver</b> l'élément à changer, et le <b>modifier</b> (couleur, taille, espace) sans rien casser. On n'apprend pas à dessiner des pages parfaites. On apprend à lire la carte.</div>
+
+    <div class="analogie"><strong>L'image mentale — le squelette et les vêtements</strong>
+    Le HTML est le squelette : la structure et le sens du contenu. Le CSS est l'habillement : l'apparence. Une <b>classe</b> CSS est une étiquette cousue sur un élément : tous les éléments qui portent l'étiquette <code>.bouton-principal</code> reçoivent le même style. Pour changer l'apparence de quelque chose, on cherche d'abord son étiquette.</div>
+
+    <h3 id="deroule">Déroulé</h3>
+    <table>
+      <tr><th>Durée</th><th>Contenu</th></tr>
+      <tr><td class="t">30 min</td><td><b>Lire du HTML</b> — les balises s'emboîtent comme des poupées russes. Les balises qu'on croise partout : <code>div, h1, p, a, img, button, input, form, ul/li</code>. Les balises qui donnent le plan de la page : <code>header, nav, main, footer</code>. Les attributs <code>class</code> et <code>id</code> : les poignées auxquelles le CSS et le JavaScript s'accrochent.</td></tr>
+      <tr><td class="t">30 min</td><td><b>Lire du CSS</b> — une règle CSS = un sélecteur (qui ?) + des propriétés (quoi ?). Les 12 propriétés qui couvrent presque tous les besoins (voir le mémo). Le modèle de boîte, montré dans les DevTools : chaque élément est un carton, avec du rembourrage dedans (padding) et de l'espace autour (margin). On teste toujours dans les DevTools avant de toucher au fichier : c'est le bac à sable sans risque.</td></tr>
+      <tr><td class="t">25 min</td><td><b>Flexbox en 3 propriétés</b> — <code>display:flex</code> (aligner les enfants), <code>justify-content</code> (les répartir), <code>gap</code> (l'espace entre eux). C'est ce que l'IA utilise partout pour aligner les choses. Aperçu du responsive : la même page qui s'adapte au téléphone grâce aux media queries — savoir les reconnaître dans un fichier.</td></tr>
+      <tr><td class="t">35 min</td><td><b>Atelier "modifier sans casser"</b> — l'IA génère une page d'accueil complète pour votre projet. Vous ne l'écrivez pas : vous la <b>lisez</b> bloc par bloc, vous reliez chaque zone visible à son code, puis vous changez les couleurs, les textes et les espaces à la main.</td></tr>
+    </table>
+
+    <h3 id="exercices">Exercices</h3>
+    <ol class="exos">
+      <li><strong>Génération + lecture guidée <span class="tag ia">Avec IA</span></strong>
+        <em>1) Demander à l'IA une page d'accueil pour votre application : un titre, un sous-titre, 3 blocs de présentation, un pied de page. 2) Imprimer ou afficher le code. 3) Pour chaque zone visible à l'écran, écrire à côté la balise qui lui correspond dans le code.</em></li>
+      <li><strong>Trois modifications à la main <span class="tag solo">Solo</span></strong>
+        <em>1) Changer la couleur du bouton principal. 2) Agrandir le titre. 3) Doubler l'espace entre deux blocs. Toujours dans le même ordre : tester d'abord dans les DevTools, puis modifier le fichier pour de vrai.</em></li>
+      <li><strong>Chasse à l'étiquette <span class="tag solo">Solo</span></strong>
+        <em>Le formateur montre un élément à l'écran ("ce prix, là"). Vous avez 1 minute pour retrouver la classe CSS qui le style, en utilisant l'inspecteur (clic droit → Inspecter).</em></li>
+      <li><strong>La page À propos <span class="tag ia">Avec IA</span> <span class="tag maison">Maison</span></strong>
+        <em>1) Faire générer une deuxième page <code>apropos.html</code> qui présente votre projet. 2) Ajouter un lien de navigation entre les deux pages, dans les deux sens. 3) Mettre les mêmes couleurs que la première page.</em></li>
+      <li><strong>Le formulaire annoté <span class="tag ia">Avec IA</span> <span class="tag maison">Maison</span></strong>
+        <em>1) Faire générer un formulaire de contact simple (nom, email, message, bouton). 2) Au-dessus de chaque champ, écrire un commentaire HTML qui explique son rôle. Cet exercice force à lire ligne par ligne.</em></li>
+    </ol>
+
+    <div class="ia-box"><strong>Réflexe IA de la séance</strong>Quand un style ne s'applique pas : copier le bloc HTML + le bloc CSS concernés, et demander <i>« Pourquoi ce style ne s'applique pas à cet élément ? »</i> — plutôt que de chercher pendant une heure.</div>
+    <div class="livrable"><b>Livrables :</b> site vitrine du projet (2 pages liées, personnalisées) · savoir retrouver n'importe quel élément dans le code.</div>
+
+    <div class="note"><strong>L'accessibilité en 3 réflexes</strong>Un attribut <code>alt</code> qui décrit chaque image · une balise <code>&lt;label&gt;</code> reliée à chaque champ de formulaire · un contraste suffisant entre le texte et le fond. L'IA les applique très bien… quand on le demande : ajoutez « en respectant l'accessibilité (labels, alt, contrastes) » à vos prompts de génération de pages.</div><div class="pitfalls"><strong>Pièges de débutant — à éviter cette semaine</strong><ul><li>Modifier le fichier directement sans tester d'abord dans les DevTools — le bac à sable existe pour ça.</li><li>Confondre class (réutilisable, plusieurs éléments) et id (unique, un seul élément).</li><li>Copier du CSS trouvé en ligne sans savoir à quel élément il s'applique.</li></ul></div><div class="lesson-prompt"><div class="lesson-prompt-head">Prompt IA de la séance — à copier tel quel</div><div class="lesson-prompt-text">Voici un bloc HTML et son CSS : [coller les deux]. Explique-moi quel sélecteur s&#x27;applique à quel élément, et pourquoi le style de [élément] ne s&#x27;affiche pas.</div></div>
+    <div class="memo">
+      <div class="memo-title">Mémo de la séance — HTML & CSS essentiels</div>
+      <table>
+        <tr><td>&lt;h1&gt; … &lt;h3&gt;</td><td>Les titres, du plus grand au plus petit.</td></tr>
+        <tr><td>&lt;p&gt; · &lt;a&gt; · &lt;img&gt;</td><td>Paragraphe · lien · image.</td></tr>
+        <tr><td>&lt;div&gt;</td><td>Une boîte neutre pour regrouper des éléments.</td></tr>
+        <tr><td>&lt;button&gt; · &lt;input&gt; · &lt;form&gt;</td><td>Bouton · champ de saisie · formulaire.</td></tr>
+        <tr><td>header / nav / main / footer</td><td>Le plan de la page : en-tête, menu, contenu, pied de page.</td></tr>
+        <tr><td>class="..."</td><td>L'étiquette qui relie un élément à son style CSS.</td></tr>
+        <tr><td>color · background</td><td>Couleur du texte · couleur de fond.</td></tr>
+        <tr><td>font-size · font-family</td><td>Taille du texte · police d'écriture.</td></tr>
+        <tr><td>margin · padding</td><td>Espace autour de la boîte · espace à l'intérieur.</td></tr>
+        <tr><td>border · border-radius</td><td>Bordure · coins arrondis.</td></tr>
+        <tr><td>width · text-align</td><td>Largeur · alignement du texte.</td></tr>
+        <tr><td>display:flex · gap · justify-content</td><td>Aligner des éléments · l'espace entre eux · leur répartition.</td></tr>
+      </table>
+    </div>
+
+    <div class="oto">
+      <strong>Questions one-to-one (validation orale)</strong>
+      <ol>
+        <li>Quelle est la différence entre le rôle du HTML et le rôle du CSS ?</li>
+        <li>À quoi sert une classe ? Montre-moi une classe dans ton code et le style qui va avec.</li>
+        <li>Quelle est la différence entre margin et padding ?</li>
+        <li>Je veux changer la couleur de ce bouton : montre-moi comment tu trouves où le faire.</li>
+      </ol>
+      <p>Si vous savez répondre aux 4 questions sans hésiter, la séance est acquise.</p>
+    </div>
+  </div>
+</section>
+<div class="complete-wrap" id="complete-slot"></div>
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

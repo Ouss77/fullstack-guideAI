@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Formation de 30 heures : construire ses propres applications web avec l&#x27;aide des IA (Claude, ChatGPT, Cursor) — comprendre le code pour piloter, du premier écran à la mise en ligne.">
+<meta property="og:title" content="Développer avec les agents IA">
+<meta property="og:description" content="Formation de 30 heures : construire ses propres applications web avec l&#x27;aide des IA (Claude, ChatGPT, Cursor) — comprendre le code pour piloter, du premier écran à la mise en ligne.">
+<meta property="og:type" content="article">
+<title>Développer avec les agents IA — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="chapitre-ia" data-root="../">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Développer avec les agents IA</span>
+    </div>
+    <div class="wrap">
+<div class="chapter" id="chapitre-ia">
+  <div class="eyebrow">Chapitre de référence · à garder ouvert en travaillant</div>
+  <h2>Développer avec les agents IA</h2>
+  <p class="intro">La séance 7 enseigne la méthode ; ce chapitre est votre manuel de référence pour toujours : les outils, les modèles de prompts à copier-coller, et les garde-fous.</p>
+
+  <h4>Les quatre outils et leurs usages</h4>
+  <div class="tools">
+    <div class="tool"><span class="usage">Conversation · conception · apprentissage</span><b>Claude</b>Très bon pour réfléchir avant de coder, expliquer du code existant, générer des composants complets et discuter d'architecture. Astuce : donner le contexte au début de la conversation (« Mon projet : X. Technologies : React + Express + MongoDB. Mon niveau : débutant. ») — il s'en souviendra toute la conversation.</div>
+    <div class="tool"><span class="usage">Conversation · brainstorming · débogage</span><b>ChatGPT</b>Usage très proche de Claude : questions rapides, reformulations, deuxième avis. Réflexe utile : quand une réponse vous semble douteuse, poser la même question à l'autre assistant — deux avis qui concordent valent mieux qu'un.</div>
+    <div class="tool"><span class="usage">Éditeur · modifications multi-fichiers</span><b>Cursor</b>VS Code avec l'IA intégrée : elle voit tout votre projet, modifie plusieurs fichiers, et vous montre chaque changement à accepter ou refuser. L'outil principal du vibe coding sérieux. Règle : ne jamais cliquer sur "tout accepter" sans lire.</div>
+    <div class="tool"><span class="usage">Suggestions · pendant la frappe</span><b>GitHub Copilot</b>Propose la suite de ce que vous tapez, directement dans VS Code. Utile pour les petites lignes répétitives ; moins adapté aux grandes fonctionnalités. Danger : la suggestion crédible acceptée par réflexe — la touche Tab n'est pas un geste anodin.</div>
+  </div>
+
+  <h4>Écrire un bon prompt : les 4 ingrédients</h4>
+  <p><b>Le contexte</b> (mon projet, mes technologies, mon niveau) + <b>un objectif précis</b> (une seule chose à la fois) + <b>des contraintes</b> (ne pas toucher au reste, rester simple) + <b>le format attendu</b> (le plan d'abord, ou le code commenté). Un prompt flou donne du code générique. Un prompt précis donne du code pour <i>votre</i> application.</p>
+
+  <h4>Demander une nouvelle fonctionnalité</h4>
+  <div class="prompt">Contexte : application de suivi de dépenses en React + Express + MongoDB.
+Je veux ajouter : un filtre par mois sur la liste des dépenses.
+Contraintes : ne modifie que le composant ListeDepenses, garde le style existant, reste simple.
+Avant d'écrire le code : donne-moi ton plan en 3-4 étapes pour que je le valide.</div>
+  <p>Le « plan d'abord » est votre meilleure protection : vous validez la direction avant qu'une seule ligne soit écrite, et vous savez d'avance ce que vous allez relire.</p>
+
+  <h4>Demander une explication</h4>
+  <div class="prompt">Explique-moi ce code ligne par ligne, comme à un débutant complet,
+avec une comparaison de la vie de tous les jours si possible :
+[coller le code]
+Puis résume en une phrase ce qu'il fait globalement.</div>
+
+  <h4>Demander un refactoring (nettoyage du code)</h4>
+  <div class="prompt">Ce composant fonctionne mais devient long et difficile à lire :
+[coller le code]
+Propose un refactoring SANS CHANGER LE COMPORTEMENT : de meilleurs noms,
+un découpage en fonctions plus petites si utile. Liste ensuite ce que tu as
+changé et pourquoi, point par point.</div>
+  <p>Après un refactoring : relire le diff, retester les fonctionnalités concernées. « Sans changer le comportement » est une promesse à vérifier, pas à croire sur parole.</p>
+
+  <h4>Demander des tests</h4>
+  <div class="prompt">Écris des tests pour cette fonction : [coller la fonction]
+Couvre : le cas normal, le tableau vide, une valeur manquante ou invalide.
+Explique en une ligne ce que chaque test vérifie.</div>
+  <p>Même sans devenir expert en tests, en demander pour vos fonctions de calcul (totaux, filtres…) vous protège : si un futur changement casse quelque chose, un test rouge vous préviendra avant vos utilisateurs.</p>
+
+  <h4>Signaler un bug</h4>
+  <div class="prompt">J'ai un bug. Symptôme : quand je clique sur Supprimer, rien ne se passe.
+Erreur exacte dans la console : [coller le message complet]
+Code concerné : [coller le composant et/ou la route]
+Ce que j'ai déjà vérifié : la requête DELETE part bien (vue dans Network) et répond 200.
+Donne-moi les causes possibles, de la plus probable à la moins probable.</div>
+
+  <h4>Vérifier le code généré : la checklist</h4>
+  <div class="checklist">
+    <li><b>Lire le diff en entier</b> — chaque fichier touché, chaque ligne verte et rouge. Si l'IA a modifié un fichier sans rapport avec la demande : demander pourquoi.</li>
+    <li><b>Exécuter et tester le cas normal</b> — la fonctionnalité demandée marche-t-elle ?</li>
+    <li><b>Tester un cas limite</b> — liste vide, champ vide, valeur bizarre. C'est là que le code d'IA casse le plus souvent.</li>
+    <li><b>Vérifier que le reste marche encore</b> — les 2-3 fonctionnalités voisines n'ont pas été cassées.</li>
+    <li><b>Comprendre chaque ligne</b> — au moins pouvoir dire son rôle. Une ligne obscure = une demande d'explication avant le commit.</li>
+    <li><b>Se méfier des inventions</b> — une fonction ou une bibliothèque jamais vue ? Vérifier qu'elle existe (documentation officielle) avant de faire confiance.</li>
+    <li><b>Commit avec un message clair</b> — le point de sauvegarde qui rendra la prochaine erreur sans gravité.</li>
+  </div>
+
+  <div class="warn"><b>Le piège central : copier sans comprendre.</b> C'est une dette qui grossit : chaque bloc incompris rend le suivant plus obscur, jusqu'au jour où un bug tombe au milieu de 500 lignes que personne — pas même vous — ne sait lire. La protection tient en trois habitudes : demander l'explication de tout ce qui est flou <i>avant</i> de commiter ; avancer par petites étapes (on comprend 20 lignes, pas 400) ; et appliquer la règle d'or : <b>« Je ne commite jamais du code que je ne saurais pas expliquer à voix haute. »</b></div>
+</div>
+
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

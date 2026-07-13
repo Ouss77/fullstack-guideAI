@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Séance 05 / 15 — JavaScript — les données. Niveau Débutant · 2h de pratique · Semaine 3 — Données &amp; architecture.">
+<meta property="og:title" content="Séance 05 — JavaScript — les données">
+<meta property="og:description" content="Séance 05 / 15 — JavaScript — les données. Niveau Débutant · 2h de pratique · Semaine 3 — Données &amp; architecture.">
+<meta property="og:type" content="article">
+<title>Séance 05 — JavaScript — les données — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="seance-05" data-root="../" class="has-hero">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Séance 05 · Débutant</span>
+    </div>
+    <div class="wrap">
+      <div class="lesson-hero" style="--mod:var(--c-js)">
+        <div class="lh-breadcrumb"><a href="../index.html">Accueil</a> › <a href="../index.html#programme">Semaine 3 — Données & architecture</a> › Séance 05</div>
+        <h1>JavaScript — les données</h1>
+        <div class="lh-meta">
+          <span class="lh-chip"><b>Séance 05</b> / 15</span>
+          <span class="lh-chip">Pratique : <b>2h</b></span>
+          <span class="lh-chip">Lecture : <b>~5 min</b></span>
+          <span class="lh-chip diff-debutant">Niveau : <b>Débutant</b></span>
+        </div>
+        <div class="lh-prereq"><b>Prérequis</b>Séance 4 (variables, boucles, fonctions).</div>
+        <div class="lh-objectives"><b>À la fin de cette séance, vous saurez</b><ul><li>Modéliser vos données en tableau d'objets (l'image du tableur)</li><li>Utiliser filter, map, find et forEach sur des données réalistes</li><li>Lire une réponse JSON et la relier à vos objets JavaScript</li><li>Créer le jeu de données de référence de votre projet</li></ul></div>
+      </div>
+      <section class="session" id="s5" style="--mod:var(--c-js)">
+  <div class="session-head">
+    <span class="session-num">SÉANCE 05</span>
+    <h2>JavaScript — les données (tableaux d'objets & JSON)</h2>
+    <span class="session-dur">2h</span>
+  </div>
+  <div class="session-body">
+    <div class="essentiel"><strong>Le minimum à comprendre</strong>
+    Presque toutes les applications web font la même chose : elles gèrent des <b>listes d'objets</b> (des dépenses, des contacts, des livres, des commandes…). Si vous maîtrisez ce format et les 4 verbes qui le travaillent (<code>map</code>, <code>filter</code>, <code>find</code>, <code>forEach</code>), vous comprenez le voyage des données dans <i>toute</i> l'application — de la base de données jusqu'à l'écran.</div>
+
+    <div class="analogie"><strong>L'image mentale — la feuille de tableur</strong>
+    Un tableau d'objets, c'est une feuille de tableur : chaque objet est une ligne, chaque propriété est une colonne. <code>filter</code> = le filtre automatique (garder certaines lignes). <code>map</code> = une formule appliquée à toute une colonne (transformer chaque ligne). <code>find</code> = Ctrl+F (trouver une ligne précise). Le <b>JSON</b>, c'est simplement cette feuille écrite en texte pour voyager sur le réseau.</div>
+
+    <h3 id="deroule">Déroulé</h3>
+    <table>
+      <tr><th>Durée</th><th>Contenu</th></tr>
+      <tr><td class="t">25 min</td><td><b>Objets et tableaux d'objets</b> — un objet : <code>{titre: "Pain", montant: 4, categorie: "courses"}</code>. Lire et écrire un objet, accéder à ses propriétés avec le point (<code>depense.montant</code>). Puis la structure reine : le tableau d'objets. On projette les mêmes données en version tableur et en version code, côte à côte — c'est le déclic visuel de la formation.</td></tr>
+      <tr><td class="t">40 min</td><td><b>Les 4 verbes</b> — <code>filter</code> (garder les lignes qui respectent une règle), <code>map</code> (transformer chaque ligne), <code>find</code> (trouver une ligne précise), <code>forEach</code> (faire quelque chose pour chaque ligne). D'abord lire, ensuite écrire, toujours avec des données réalistes. Lecture guidée d'un enchaînement <code>data.filter(...).map(...)</code> : la tournure préférée de l'IA.</td></tr>
+      <tr><td class="t">25 min</td><td><b>Le JSON</b> — le format d'échange universel du web. On le voit circuler dans l'onglet Network d'un vrai site : ce sont exactement vos tableaux d'objets, écrits en texte. C'est ce qui voyagera entre votre React, votre Express et votre base de données.</td></tr>
+      <tr><td class="t">30 min</td><td><b>Atelier "modèle de données"</b> — chacun définit le modèle de son projet : quelles colonnes pour une dépense ? un livre ? une recette ? Quels types (texte, nombre, date) ? Lesquelles sont obligatoires ? Puis création du jeu de données de référence : 8 à 10 éléments réalistes qui serviront jusqu'à la fin de la formation.</td></tr>
+    </table>
+
+    <h3 id="exercices">Exercices</h3>
+    <ol class="exos">
+      <li><strong>Vos données <span class="tag solo">Solo</span></strong>
+        <em>Créer un fichier <code>donnees.js</code> avec un tableau de 8-10 éléments réalistes de VOTRE projet. Exemple pour un suivi de dépenses : <code>{titre: "Courses du samedi", montant: 250, categorie: "alimentation", date: "2026-07-04"}</code>. Faire un commit.</em></li>
+      <li><strong>Les questions du quotidien <span class="tag solo">Solo</span></strong>
+        <em>Ce sont les questions qu'un utilisateur posera vraiment à votre application. Pour chacune, écrire UNE ligne de code qui y répond, puis vérifier le résultat dans la console :
+        a) « Quel est le total ? » → additionner tous les montants.
+        b) « Montre-moi seulement la catégorie alimentation » → utiliser <code>filter</code>.
+        c) « Quel est l'élément le plus récent ? » → comparer les dates.
+        d) « Combien y a-t-il d'éléments ? » → utiliser <code>.length</code>.</em></li>
+      <li><strong>Lire du code enchaîné <span class="tag solo">Solo</span></strong>
+        <em>3 exemples de <code>filter().map()</code> sont fournis. Pour chacun : écrire en français ce que sera le résultat, PUIS l'exécuter pour vérifier.</em></li>
+      <li><strong>Traduire du JSON <span class="tag solo">Solo</span></strong>
+        <em>1) Ouvrir l'onglet Network sur un site public. 2) Trouver une réponse JSON. 3) La "traduire" en français : quelles lignes ? quelles colonnes ? quelles valeurs ?</em></li>
+      <li><strong>Le rapport mensuel <span class="tag ia">Avec IA</span> <span class="tag maison">Maison</span></strong>
+        <em>1) Donner votre jeu de données à l'IA. 2) Demander une fonction qui fait un résumé : total général, total par catégorie, élément le plus cher. 3) Relire ligne par ligne. 4) Tester avec vos données. 5) Commit.</em></li>
+    </ol>
+
+    <div class="ia-box"><strong>Réflexe IA de la séance</strong>Toujours donner un échantillon de vos vraies données dans le prompt : <i>« Voici mes données : [...]. Écris une fonction qui regroupe par catégorie. »</i> Un prompt avec des données concrètes donne un code deux fois plus juste.</div>
+    <div class="livrable"><b>Livrables :</b> le modèle de données du projet écrit noir sur blanc (colonnes, types, obligatoire ou non) · le jeu de données de référence commité · les 4 questions du quotidien résolues et testées.</div>
+
+    <div class="pitfalls"><strong>Pièges de débutant — à éviter cette semaine</strong><ul><li>Confondre filter (plusieurs résultats, une liste) et find (UN seul résultat, un objet).</li><li>Oublier que map retourne une NOUVELLE liste : elle ne modifie pas l'originale.</li><li>Mélanger les types : un montant stocké en texte ("45") ne s'additionne pas comme un nombre (45).</li></ul></div><div class="lesson-prompt"><div class="lesson-prompt-head">Prompt IA de la séance — à copier tel quel</div><div class="lesson-prompt-text">Voici mes données : [coller votre tableau d&#x27;objets]. Écris une fonction qui regroupe par catégorie et calcule le total de chaque groupe, puis explique chaque ligne.</div></div>
+    <div class="memo">
+      <div class="memo-title">Mémo de la séance — les données en JavaScript</div>
+      <table>
+        <tr><td>{nom: "Pain", prix: 4}</td><td>Un objet = une ligne (des couples nom/valeur).</td></tr>
+        <tr><td>objet.prix</td><td>Lire une propriété (une colonne) de l'objet.</td></tr>
+        <tr><td>[obj1, obj2, obj3]</td><td>Un tableau d'objets = une feuille complète.</td></tr>
+        <tr><td>liste.filter(d => d.prix < 100)</td><td>Garder seulement les lignes qui respectent la règle.</td></tr>
+        <tr><td>liste.map(d => d.nom)</td><td>Transformer chaque ligne (ici : garder juste le nom).</td></tr>
+        <tr><td>liste.find(d => d.id === 3)</td><td>Trouver LA ligne qui correspond.</td></tr>
+        <tr><td>liste.forEach(d => ...)</td><td>Faire une action pour chaque ligne.</td></tr>
+        <tr><td>liste.length</td><td>Le nombre de lignes.</td></tr>
+        <tr><td>JSON</td><td>Vos tableaux d'objets écrits en texte, pour voyager sur le réseau.</td></tr>
+      </table>
+    </div>
+
+    <div class="oto">
+      <strong>Questions one-to-one (validation orale)</strong>
+      <ol>
+        <li>Explique-moi la différence entre un objet et un tableau d'objets, avec l'image du tableur.</li>
+        <li>Quelle est la différence entre filter et map ?</li>
+        <li>Voici une ligne : <code>depenses.filter(d => d.categorie === "loisirs")</code>. Que fait-elle ?</li>
+        <li>C'est quoi le JSON, et où voyage-t-il dans une application ?</li>
+      </ol>
+      <p>Si vous savez répondre aux 4 questions sans hésiter, la séance est acquise.</p>
+    </div>
+  </div>
+</section>
+<div class="complete-wrap" id="complete-slot"></div>
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

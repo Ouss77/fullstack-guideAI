@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Séance 01 / 15 — Le web expliqué &amp; les outils. Niveau Débutant · 2h de pratique · Semaine 1 — Fondations.">
+<meta property="og:title" content="Séance 01 — Le web expliqué &amp; les outils">
+<meta property="og:description" content="Séance 01 / 15 — Le web expliqué &amp; les outils. Niveau Débutant · 2h de pratique · Semaine 1 — Fondations.">
+<meta property="og:type" content="article">
+<title>Séance 01 — Le web expliqué &amp; les outils — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="seance-01" data-root="../" class="has-hero">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Séance 01 · Débutant</span>
+    </div>
+    <div class="wrap">
+      <div class="lesson-hero" style="--mod:var(--c-intro)">
+        <div class="lh-breadcrumb"><a href="../index.html">Accueil</a> › <a href="../index.html#programme">Semaine 1 — Fondations</a> › Séance 01</div>
+        <h1>Le web expliqué &amp; les outils</h1>
+        <div class="lh-meta">
+          <span class="lh-chip"><b>Séance 01</b> / 15</span>
+          <span class="lh-chip">Pratique : <b>2h</b></span>
+          <span class="lh-chip">Lecture : <b>~5 min</b></span>
+          <span class="lh-chip diff-debutant">Niveau : <b>Débutant</b></span>
+        </div>
+        <div class="lh-prereq"><b>Prérequis</b>Aucun — c'est le point de départ.</div>
+        <div class="lh-objectives"><b>À la fin de cette séance, vous saurez</b><ul><li>Expliquer avec vos mots le trajet d'une requête web (navigateur → serveur → base → retour)</li><li>Installer et vérifier votre environnement complet (VS Code, Git, Node, IA)</li><li>Ouvrir les DevTools et reconnaître les onglets Elements, Console et Network</li><li>Choisir un projet fil rouge réaliste que vous garderez 15 séances</li></ul></div>
+      </div>
+      <section class="session" id="s1" style="--mod:var(--c-intro)">
+  <div class="session-head">
+    <span class="session-num">SÉANCE 01</span>
+    <h2>Le web expliqué — et votre poste de travail</h2>
+    <span class="session-dur">2h</span>
+  </div>
+  <div class="session-body">
+    <div class="essentiel"><strong>Le minimum à comprendre</strong>
+    Savoir dessiner de tête le trajet d'une demande sur le web : navigateur → serveur → base de données → retour. Installer ses outils. Ouvrir les DevTools sans peur. Avec cette image en tête, tout le reste de la formation devient logique.</div>
+
+    <div class="analogie"><strong>L'image mentale — le restaurant</strong>
+    Le <b>frontend</b> est la salle du restaurant : ce que le client voit. Le <b>backend</b> est la cuisine : le travail invisible. La <b>base de données</b> est le garde-manger : là où tout est rangé. L'<b>API</b> est le serveur qui fait la navette entre la salle et la cuisine avec son carnet de commandes. Toute la formation tient dans cette image. À la fin, vous saurez construire le restaurant entier.</div>
+
+    <h3 id="deroule">Déroulé</h3>
+    <table>
+      <tr><th>Durée</th><th>Contenu</th></tr>
+      <tr><td class="t">35 min</td><td><b>Comment marche le web</b> — que se passe-t-il quand on tape une adresse ? Le DNS trouve le serveur, le navigateur envoie une demande (requête HTTP), le serveur répond avec du HTML, le navigateur le dessine. On construit le schéma du restaurant au tableau, morceau par morceau.</td></tr>
+      <tr><td class="t">15 min</td><td><b>Le vocabulaire du développeur</b> — les 15 mots qu'on entendra tous les jours : framework, bibliothèque, dépendance, terminal, dépôt, déployer, bug, syntaxe… Chaque mot est défini en une phrase simple. Ce petit glossaire vous évitera de décrocher, et rendra les réponses de l'IA lisibles.</td></tr>
+      <tr><td class="t">40 min</td><td><b>Installation des outils</b> — VS Code (votre atelier) + extensions Live Server et Prettier, Git, Node.js, un navigateur moderne, et un compte Claude et/ou ChatGPT. Présentation rapide de Cursor (VS Code avec l'IA dedans) : ce sera notre outil principal à partir de la séance 7. On vérifie ensemble que chaque poste fonctionne avant de partir.</td></tr>
+      <tr><td class="t">25 min</td><td><b>Les DevTools</b> — appuyer sur F12 : l'onglet Elements (le HTML de la page, en direct), la Console (les messages et les erreurs), l'onglet Network (les demandes qui partent et les réponses qui reviennent). C'est l'outil n°1 pour vérifier ce que fait le code — le vôtre comme celui de l'IA.</td></tr>
+      <tr><td class="t">5 min</td><td><b>Choix du projet fil rouge</b> — chacun choisit l'application qu'il construira pendant 15 séances. Règle simple : elle doit gérer une <b>liste de choses qui vous concernent vraiment</b> (dépenses, livres, recettes, séances de sport, plantes, collection…).</td></tr>
+    </table>
+
+    <h3 id="exercices">Exercices</h3>
+    <ol class="exos">
+      <li><strong>Autopsie d'un site <span class="tag solo">Solo</span></strong>
+        <em>1) Ouvrir un site que vous utilisez vraiment (journal, météo, e-commerce). 2) Appuyer sur F12 et aller dans l'onglet Network. 3) Recharger la page. 4) Compter le nombre de demandes envoyées. 5) Trouver la première demande (celle qui ramène le HTML) et une demande qui ramène du JSON.</em></li>
+      <li><strong>Première page <span class="tag solo">Solo</span></strong>
+        <em>1) Créer un fichier <code>index.html</code>. 2) Écrire trois lignes de texte dedans. 3) L'ouvrir avec Live Server. 4) Modifier le texte, enregistrer, et voir le navigateur se rafraîchir tout seul.</em></li>
+      <li><strong>Dessiner le schéma <span class="tag solo">Solo</span></strong>
+        <em>Sur papier, dessiner le trajet complet pour "afficher ma liste" dans votre future application : de votre écran jusqu'au garde-manger et retour. Gardez ce dessin : on le complétera à chaque module.</em></li>
+      <li><strong>Glossaire personnel <span class="tag maison">Maison</span></strong>
+        <em>Créer un fichier <code>glossaire.md</code> et écrire les 15 mots du vocabulaire avec VOS propres définitions. Vous l'enrichirez à chaque séance.</em></li>
+      <li><strong>Premier dialogue avec l'IA <span class="tag ia">Avec IA</span> <span class="tag maison">Maison</span></strong>
+        <em>Demander à Claude ou ChatGPT : « Explique-moi la différence entre frontend et backend avec une comparaison de la vie de tous les jours. » Comparer sa réponse avec le schéma du restaurant.</em></li>
+    </ol>
+
+    <div class="livrable"><b>Livrables :</b> outils installés et testés · schéma du web dessiné · sujet du projet fil rouge choisi et décrit en 3 phrases · glossaire commencé.</div>
+
+    <div class="note"><strong>Gagnez 30 minutes</strong>L'installation déborde toujours sur le temps de cours. Suivez l'annexe <a href="preparation.html">Préparer son poste</a> AVANT de venir : installation guidée pas à pas et solutions aux problèmes fréquents (commande introuvable, versions de Node, antivirus…).</div><div class="pitfalls"><strong>Pièges de débutant — à éviter cette semaine</strong><ul><li>Vouloir tout comprendre en profondeur dès la première séance — l'image du restaurant suffit pour l'instant, le reste viendra.</li><li>Reporter la vérification de l'installation à « plus tard » : toute la formation repose sur un poste qui fonctionne.</li><li>Choisir un projet fil rouge trop ambitieux (un réseau social, une marketplace…). Une simple liste personnelle est le bon format.</li></ul></div><div class="lesson-prompt"><div class="lesson-prompt-head">Prompt IA de la séance — à copier tel quel</div><div class="lesson-prompt-text">Explique-moi la différence entre frontend, backend et base de données avec une comparaison de la vie de tous les jours. Ensuite, pose-moi 3 questions simples pour vérifier que j&#x27;ai compris.</div></div>
+    <div class="memo">
+      <div class="memo-title">Mémo de la séance — à garder sous la main</div>
+      <table>
+        <tr><td>Frontend</td><td>Ce que l'utilisateur voit dans le navigateur (la salle du restaurant).</td></tr>
+        <tr><td>Backend</td><td>Le programme qui tourne sur le serveur, invisible (la cuisine).</td></tr>
+        <tr><td>Base de données</td><td>Là où les données sont stockées pour de bon (le garde-manger).</td></tr>
+        <tr><td>API</td><td>La liste des demandes que le backend accepte (le carnet de commandes).</td></tr>
+        <tr><td>Requête / Réponse</td><td>La demande envoyée par le navigateur / la réponse du serveur.</td></tr>
+        <tr><td>F12</td><td>Ouvrir les DevTools du navigateur.</td></tr>
+        <tr><td>Onglet Elements</td><td>Voir et modifier le HTML de la page en direct.</td></tr>
+        <tr><td>Onglet Console</td><td>Lire les messages et les erreurs.</td></tr>
+        <tr><td>Onglet Network</td><td>Voir les requêtes qui partent et les réponses qui reviennent.</td></tr>
+      </table>
+    </div>
+
+    <div class="oto">
+      <strong>Questions one-to-one (validation orale)</strong>
+      <ol>
+        <li>Explique-moi avec tes mots ce qui se passe quand tu tapes une adresse dans le navigateur.</li>
+        <li>C'est quoi la différence entre le frontend et le backend ?</li>
+        <li>Montre-moi où tu regardes dans les DevTools pour voir les requêtes qui partent.</li>
+        <li>C'est quoi ton projet fil rouge, et quelle liste va-t-il gérer ?</li>
+      </ol>
+      <p>Si vous savez répondre aux 4 questions sans hésiter, la séance est acquise. Sinon, relisez l'image mentale et le mémo.</p>
+    </div>
+  </div>
+</section>
+<div class="complete-wrap" id="complete-slot"></div>
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

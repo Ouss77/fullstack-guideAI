@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Formation de 30 heures : construire ses propres applications web avec l&#x27;aide des IA (Claude, ChatGPT, Cursor) — comprendre le code pour piloter, du premier écran à la mise en ligne.">
+<meta property="og:title" content="Introduction &amp; programme">
+<meta property="og:description" content="Formation de 30 heures : construire ses propres applications web avec l&#x27;aide des IA (Claude, ChatGPT, Cursor) — comprendre le code pour piloter, du premier écran à la mise en ligne.">
+<meta property="og:type" content="article">
+<title>Introduction &amp; programme — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="accueil" data-root="">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Introduction</span>
+    </div>
+    <div class="wrap">
+<header>
+  <div class="eyebrow">Guide pédagogique · Support officiel de formation · 30 heures</div>
+  <h1>Développement web moderne <span class="accent">assisté par IA</span></h1>
+  <p class="subtitle">Comprendre la logique du code pour construire vos propres applications avec l'aide des IA (Claude, ChatGPT, Cursor, Copilot). Le but de cette formation n'est pas de faire de vous un développeur professionnel. Le but est de vous rendre capable de <b>piloter</b> les outils qui écrivent le code pour vous : lire le code, le vérifier, le corriger, et le faire évoluer — du premier écran jusqu'à la mise en ligne.</p>
+  <div class="meta">
+    <span>15 séances × 2h</span>
+    <span>2 séances / semaine</span>
+    <span>7–8 semaines</span>
+    <span>Tous profils · aucun prérequis</span>
+  </div>
+
+  <div class="philo">
+    <h2>La philosophie de cette formation</h2>
+    <p>Aujourd'hui, l'IA écrit du code correct la plupart du temps. Le vrai danger n'est plus de ne pas savoir écrire du code. Le vrai danger est de ne pas savoir <b>lire</b> le code qu'on vous donne. Une application construite sans rien comprendre finit toujours pareil : un bug que l'IA n'arrive pas à corriger, dans un code que vous n'arrivez pas à lire.</p>
+    <p>Chaque séance de ce guide répond à une seule question : <i>« Quel est le minimum à comprendre pour construire des applications avec l'aide des IA ? »</i> Tout le reste a été retiré : les exercices d'algorithmes compliqués, la manipulation avancée du DOM, les notions anciennes qu'on ne croise presque plus. Vous n'allez pas apprendre la syntaxe par cœur — l'IA la connaît déjà. Vous allez construire des <b>images mentales</b> simples et justes de comment les choses marchent.</p>
+    <div class="roles">
+      <div class="role vous"><b>Votre rôle : l'architecte</b>Décider quoi construire, découper en petites étapes, relire le code livré, tester, repérer ce qui ne va pas, poser les bonnes questions.</div>
+      <div class="role ia"><b>Le rôle de l'IA : le développeur</b>Écrire la syntaxe, connaître les outils par cœur, produire vite, proposer des solutions — et parfois se tromper avec beaucoup d'assurance.</div>
+    </div>
+  </div>
+
+  <div class="mode-emploi">
+    <b>Comment utiliser ce guide (à lire avant la séance 1)</b>
+    <ul>
+      <li><b>Avant chaque séance</b> : lire l'encadré « Le minimum à comprendre » et « L'image mentale » de la séance qui arrive (5 minutes). Vous arriverez en sachant déjà où on va.</li>
+      <li><b>Pendant la séance</b> : le déroulé minuté est votre plan. Les exercices <span class="tag solo">Solo</span> se font sans IA. Les exercices <span class="tag ia">Avec IA</span> utilisent la méthode de la séance 7.</li>
+      <li><b>Après chaque séance</b> : faire les exercices <span class="tag maison">Maison</span> (30 à 60 min), relire le <b>Mémo</b>, et répondre aux <b>questions one-to-one</b> à voix haute. Si vous savez répondre, la séance est acquise.</li>
+      <li><b>Le projet fil rouge</b> : dès la séance 1, vous choisissez une application personnelle qui vous sera vraiment utile (suivi de dépenses, liste de livres, carnet de recettes, suivi sportif, collection…). Chaque séance la fait avancer. À la fin, elle est en ligne.</li>
+      <li><b>En cas de blocage entre deux séances</b> : suivre l'arbre de diagnostic (séance 14), puis utiliser le modèle de « rapport de bug » du chapitre IA. Ne restez jamais bloqué plus de 30 minutes sans demander de l'aide.</li>
+    </ul>
+  </div>
+
+  <div class="timeline" id="programme">
+    <div class="timeline-track">
+      <a href="pages/seance-01.html"  data-n="1"  style="background:var(--c-intro)"  title="1 — Le web expliqué"></a>
+      <a href="pages/seance-02.html"  data-n="2"  style="background:var(--c-html)"   title="2 — HTML & CSS : lire et modifier"></a>
+      <a href="pages/seance-03.html"  data-n="3"  style="background:var(--c-git)"    title="3 — Git & GitHub"></a>
+      <a href="pages/seance-04.html"  data-n="4"  style="background:var(--c-js)"     title="4 — JavaScript : la logique"></a>
+      <a href="pages/seance-05.html"  data-n="5"  style="background:var(--c-js)"     title="5 — JavaScript : les données"></a>
+      <a href="pages/seance-06.html"  data-n="6"  style="background:var(--c-arch)"   title="6 — Anatomie d'une application"></a>
+      <a href="pages/seance-07.html"  data-n="7"  style="background:var(--c-ia)"     title="7 — Développer avec les agents IA"></a>
+      <a href="pages/seance-08.html"  data-n="8"  style="background:var(--c-react)"  title="8 — React : les composants"></a>
+      <a href="pages/seance-09.html"  data-n="9"  style="background:var(--c-react)"  title="9 — React : l'état"></a>
+      <a href="pages/seance-10.html" data-n="10" style="background:var(--c-react)"  title="10 — React : les données externes"></a>
+      <a href="pages/seance-11.html" data-n="11" style="background:var(--c-node)"   title="11 — Express & API REST"></a>
+      <a href="pages/seance-12.html" data-n="12" style="background:var(--c-db)"     title="12 — Bases de données : MongoDB & SQL"></a>
+      <a href="pages/seance-13.html" data-n="13" style="background:var(--c-node)"   title="13 — Fullstack"></a>
+      <a href="pages/seance-14.html" data-n="14" style="background:var(--c-deploy)" title="14 — Debugging & clean code"></a>
+      <a href="pages/seance-15.html" data-n="15" style="background:var(--c-deploy)" title="15 — Déploiement & autonomie"></a>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--c-intro)"></i>Fondations · 2h</span>
+      <span><i style="background:var(--c-html)"></i>HTML/CSS · 2h</span>
+      <span><i style="background:var(--c-git)"></i>Git · 2h</span>
+      <span><i style="background:var(--c-js)"></i>JavaScript · 4h</span>
+      <span><i style="background:var(--c-arch)"></i>Architecture · 2h</span>
+      <span><i style="background:var(--c-ia)"></i>Agents IA · 2h</span>
+      <span><i style="background:var(--c-react)"></i>React · 6h</span>
+      <span><i style="background:var(--c-node)"></i>Backend · 4h</span>
+      <span><i style="background:var(--c-db)"></i>Bases de données · 2h</span>
+      <span><i style="background:var(--c-deploy)"></i>Debug & déploiement · 4h</span>
+    </div>
+  </div>
+</header>
+<div id="resume-slot"></div>
+
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

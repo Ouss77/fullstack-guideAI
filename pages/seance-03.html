@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Séance 03 / 15 — Git &amp; GitHub — le filet de sécurité. Niveau Débutant · 2h de pratique · Semaine 2 — Sécurité &amp; logique.">
+<meta property="og:title" content="Séance 03 — Git &amp; GitHub — le filet de sécurité">
+<meta property="og:description" content="Séance 03 / 15 — Git &amp; GitHub — le filet de sécurité. Niveau Débutant · 2h de pratique · Semaine 2 — Sécurité &amp; logique.">
+<meta property="og:type" content="article">
+<title>Séance 03 — Git &amp; GitHub — le filet de sécurité — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="seance-03" data-root="../" class="has-hero">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Séance 03 · Débutant</span>
+    </div>
+    <div class="wrap">
+      <div class="lesson-hero" style="--mod:var(--c-git)">
+        <div class="lh-breadcrumb"><a href="../index.html">Accueil</a> › <a href="../index.html#programme">Semaine 2 — Sécurité & logique</a> › Séance 03</div>
+        <h1>Git &amp; GitHub — le filet de sécurité</h1>
+        <div class="lh-meta">
+          <span class="lh-chip"><b>Séance 03</b> / 15</span>
+          <span class="lh-chip">Pratique : <b>2h</b></span>
+          <span class="lh-chip">Lecture : <b>~5 min</b></span>
+          <span class="lh-chip diff-debutant">Niveau : <b>Débutant</b></span>
+        </div>
+        <div class="lh-prereq"><b>Prérequis</b>Séance 1 (Git installé, terminal découvert).</div>
+        <div class="lh-objectives"><b>À la fin de cette séance, vous saurez</b><ul><li>Exécuter le cycle complet : status → add → commit → push</li><li>Relire un diff ligne par ligne (vert = ajouté, rouge = supprimé)</li><li>Annuler les changements non commités avec git restore</li><li>Rédiger un README et un message de commit clairs</li></ul></div>
+      </div>
+      <section class="session" id="s3" style="--mod:var(--c-git)">
+  <div class="session-head">
+    <span class="session-num">SÉANCE 03</span>
+    <h2>Git & GitHub — le filet de sécurité</h2>
+    <span class="session-dur">2h</span>
+  </div>
+  <div class="session-body">
+    <div class="essentiel"><strong>Le minimum à comprendre</strong>
+    Git est <b>la</b> compétence la plus utile de toute la formation. Quand l'IA modifie 6 fichiers d'un coup et que plus rien ne marche, un seul réflexe vous sauve : revenir au dernier point de sauvegarde. Sans Git, travailler avec l'IA, c'est marcher sur une corde sans filet. Avec Git, aucune erreur n'est grave.</div>
+
+    <div class="analogie"><strong>L'image mentale — la sauvegarde de jeu vidéo</strong>
+    Un <b>commit</b> est un point de sauvegarde : l'état exact de tous vos fichiers à un moment donné, avec une étiquette ("Ajout du formulaire"). <b>GitHub</b> est le coffre-fort en ligne où ces sauvegardes sont copiées. <code>git diff</code> montre <i>exactement</i> ce qui a changé depuis la dernière sauvegarde : ligne verte = ajouté, ligne rouge = supprimé. C'est avec cet outil qu'on relit le travail de l'IA.</div>
+
+    <h3 id="deroule">Déroulé</h3>
+    <table>
+      <tr><th>Durée</th><th>Contenu</th></tr>
+      <tr><td class="t">30 min</td><td><b>Le cycle de base</b> — <code>git init</code> une seule fois au début, puis toujours la même boucle : modifier → <code>git status</code> (qu'est-ce qui a changé ?) → <code>git add .</code> (préparer) → <code>git commit -m "message clair"</code> (sauvegarder). Voir l'historique : <code>git log --oneline</code>. Un bon message de commit dit ce qu'on a fait, en français simple : "Ajoute le formulaire de contact", pas "update".</td></tr>
+      <tr><td class="t">25 min</td><td><b>GitHub</b> — créer un compte et un dépôt, relier son projet local, <code>git push</code> (envoyer) / <code>git pull</code> (récupérer). Explorer son code et son historique sur le site. Écrire un <code>README.md</code> : ce que fait le projet, comment le lancer. Le fichier <code>.gitignore</code> : la liste de ce qui ne doit jamais partir sur GitHub (dossiers techniques, secrets).</td></tr>
+      <tr><td class="t">30 min</td><td><b>Les 3 gestes de survie</b> — (1) <code>git diff</code> : relire ligne par ligne ce que l'IA vient de changer. (2) <code>git restore .</code> : tout annuler depuis la dernière sauvegarde ("l'IA a tout cassé → je reviens en arrière en 3 secondes"). (3) Faire un commit AVANT chaque grosse demande à l'IA. Démonstration en direct : on laisse une IA abîmer un projet avec une demande floue, puis on récupère tout en une seule commande.</td></tr>
+      <tr><td class="t">25 min</td><td><b>Sans le terminal</b> — refaire tout ça en mode visuel : l'onglet Source Control de VS Code (le diff en couleurs, le commit en deux clics) et GitHub Desktop. Chacun choisit son outil préféré — terminal ou visuel, l'idée est la même.</td></tr>
+      <tr><td class="t">10 min</td><td><b>Le rituel permanent</b> — à partir d'aujourd'hui et jusqu'à la fin : <b>un commit avant et après chaque intervention de l'IA</b>, un push à la fin de chaque séance. C'est la règle qui rendra toutes les erreurs futures sans gravité.</td></tr>
+    </table>
+
+    <h3 id="exercices">Exercices</h3>
+    <ol class="exos">
+      <li><strong>Versionner le projet <span class="tag solo">Solo</span></strong>
+        <em>1) Mettre le site des séances 1-2 sous Git avec <code>git init</code>. 2) Faire 3 commits avec des messages clairs (un par étape logique). 3) Pousser sur GitHub. 4) Vérifier sur le site que l'historique est bien là.</em></li>
+      <li><strong>Scénario catastrophe <span class="tag ia">Avec IA</span></strong>
+        <em>1) Faire un commit. 2) Demander à l'IA une modification volontairement floue : "améliore tout le design". 3) Regarder les dégâts avec <code>git diff</code>. 4) Tout annuler avec <code>git restore .</code>. À vivre une fois pour ne jamais l'oublier.</em></li>
+      <li><strong>Lire un diff <span class="tag solo">Solo</span></strong>
+        <em>Sur un diff fourni par le formateur : expliquer à voix haute ce qui a été ajouté (lignes vertes), supprimé (lignes rouges) et modifié — sans regarder le reste du code.</em></li>
+      <li><strong>Le README pro <span class="tag maison">Maison</span></strong>
+        <em>Écrire le README de votre projet avec 4 parties : ce qu'il fait, pour qui, une capture d'écran, comment le lancer. Un dépôt sans README est un livre sans couverture.</em></li>
+      <li><strong>La machine à remonter le temps <span class="tag maison">Maison</span></strong>
+        <em>1) Faire 3 petites modifications, avec un commit à chaque fois. 2) Afficher l'historique avec <code>git log --oneline</code>. 3) Regarder le contenu d'un ancien commit avec <code>git show</code>. Conclusion : rien n'est jamais perdu.</em></li>
+    </ol>
+
+    <div class="livrable"><b>Livrables :</b> projet sur GitHub avec README et historique propre · les 3 gestes de survie pratiqués au moins une fois chacun · le rituel commit/diff adopté.</div>
+
+    <div class="pitfalls"><strong>Pièges de débutant — à éviter cette semaine</strong><ul><li>Écrire des messages de commit vides de sens (« update », « fix ») : dans une semaine, vous ne saurez plus ce qu'ils contiennent.</li><li>Commiter node_modules ou .env — c'est le rôle du .gitignore de les bloquer.</li><li>Oublier le commit AVANT de lancer l'IA : c'est précisément ce commit qui vous sauve quand elle casse tout.</li><li>Confondre commit (sauvegarde locale) et push (envoi sur GitHub).</li></ul></div><div class="lesson-prompt"><div class="lesson-prompt-head">Prompt IA de la séance — à copier tel quel</div><div class="lesson-prompt-text">Explique-moi ce diff Git ligne par ligne, en français simple : [coller le diff]. Dis-moi ce qui a été ajouté, supprimé et modifié, et signale ce qui te semble risqué.</div></div>
+    <div class="memo">
+      <div class="memo-title">Mémo de la séance — les commandes Git essentielles</div>
+      <table>
+        <tr><td>git init</td><td>Démarrer Git dans le dossier du projet (une seule fois).</td></tr>
+        <tr><td>git status</td><td>Voir quels fichiers ont changé.</td></tr>
+        <tr><td>git add .</td><td>Préparer tous les changements pour la sauvegarde.</td></tr>
+        <tr><td>git commit -m "message"</td><td>Créer le point de sauvegarde, avec une phrase claire.</td></tr>
+        <tr><td>git log --oneline</td><td>Voir la liste des sauvegardes.</td></tr>
+        <tr><td>git diff</td><td>Voir ligne par ligne ce qui a changé depuis le dernier commit.</td></tr>
+        <tr><td>git restore .</td><td>URGENCE : annuler tous les changements non sauvegardés.</td></tr>
+        <tr><td>git push</td><td>Envoyer les sauvegardes sur GitHub.</td></tr>
+        <tr><td>git pull</td><td>Récupérer les dernières sauvegardes depuis GitHub.</td></tr>
+        <tr><td>git clone [adresse]</td><td>Copier un projet GitHub sur son ordinateur.</td></tr>
+        <tr><td>.gitignore</td><td>La liste des fichiers à ne jamais envoyer (node_modules, .env).</td></tr>
+      </table>
+    </div>
+
+    <div class="oto">
+      <strong>Questions one-to-one (validation orale)</strong>
+      <ol>
+        <li>C'est quoi un commit ? Pourquoi on en fait un AVANT de demander quelque chose à l'IA ?</li>
+        <li>L'IA vient de casser ton projet et tu n'as encore rien commité : quelle commande te sauve ?</li>
+        <li>Montre-moi comment tu relis ce que l'IA vient de changer.</li>
+        <li>Quelle est la différence entre commit et push ?</li>
+      </ol>
+      <p>Si vous savez répondre aux 4 questions sans hésiter, la séance est acquise.</p>
+    </div>
+  </div>
+</section>
+<div class="complete-wrap" id="complete-slot"></div>
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

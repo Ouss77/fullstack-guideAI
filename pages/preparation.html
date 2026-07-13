@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Annexe de la formation — Préparer son poste (avant la séance 1).">
+<meta property="og:title" content="Préparer son poste (avant la séance 1)">
+<meta property="og:description" content="Annexe de la formation — Préparer son poste (avant la séance 1).">
+<meta property="og:type" content="article">
+<title>Préparer son poste (avant la séance 1) — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="preparation" data-root="../">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Préparer son poste (avant la séance 1)</span>
+    </div>
+    <div class="wrap">
+
+<div class="chapter">
+  <div class="eyebrow">Annexe · à faire AVANT la séance 1 (environ 45 minutes)</div>
+  <h2>Préparer son poste de travail</h2>
+  <p class="intro">Installer ses outils avant la première séance, c'est arriver prêt et gagner 30 minutes de cours. Suivez les étapes dans l'ordre. En cas de blocage, la table de dépannage en bas de page couvre les problèmes les plus fréquents.</p>
+
+  <h4>1. Les logiciels à installer</h4>
+  <div class="checklist">
+    <li><b>VS Code</b> — votre éditeur de code. Télécharger depuis code.visualstudio.com, installation par défaut. Sur Windows : cocher « Ajouter au PATH » si la case est proposée.</li>
+    <li><b>Extensions VS Code</b> — ouvrir VS Code, icône des extensions (carrés, à gauche), installer : <code>Live Server</code>, <code>Prettier</code> et <code>Thunder Client</code> (il servira à partir de la séance 11).</li>
+    <li><b>Git</b> — depuis git-scm.com. Sur Windows : installation par défaut (laisser toutes les options proposées). Sur Mac : ouvrir le Terminal et taper <code>git --version</code> — s'il n'est pas installé, macOS proposera de le faire.</li>
+    <li><b>Node.js</b> — depuis nodejs.org, choisir la version marquée <b>LTS</b> (pas « Current »). Installation par défaut.</li>
+    <li><b>Un navigateur moderne</b> — Chrome, Edge ou Firefox, à jour.</li>
+  </div>
+
+  <h4>2. Vérifier que tout fonctionne</h4>
+  <p>Ouvrir un <b>nouveau</b> terminal (important : ouvert APRÈS les installations) — sur Windows : chercher « PowerShell » ; sur Mac : « Terminal ». Taper ces trois commandes, une par une :</p>
+  <table>
+    <tr><th>Commande</th><th>Résultat attendu</th></tr>
+    <tr><td><code>git --version</code></td><td>Un numéro de version, par exemple <code>git version 2.45.0</code></td></tr>
+    <tr><td><code>node -v</code></td><td>Un numéro commençant par <code>v20</code> ou plus récent</td></tr>
+    <tr><td><code>npm -v</code></td><td>Un numéro de version, par exemple <code>10.8.1</code></td></tr>
+  </table>
+  <p>Les trois répondent avec un numéro ? Votre poste est prêt. L'une répond « commande introuvable » ? Voir la table de dépannage ci-dessous.</p>
+
+  <h4>3. Les comptes à créer (gratuits)</h4>
+  <div class="checklist">
+    <li><b>GitHub</b> (github.com) — le coffre-fort de votre code, indispensable dès la séance 3. Choisissez un nom d'utilisateur présentable : il apparaîtra dans l'adresse de votre portfolio.</li>
+    <li><b>Claude</b> (claude.ai) et/ou <b>ChatGPT</b> (chatgpt.com) — au moins l'un des deux ; les deux, c'est encore mieux (voir l'annexe budget).</li>
+    <li>MongoDB Atlas et Vercel seront créés en cours de formation (séances 12 et 15) — inutile de le faire maintenant.</li>
+  </div>
+
+  <h4>4. Dépannage — les problèmes fréquents</h4>
+  <table>
+    <tr><th>Symptôme</th><th>Cause probable et solution</th></tr>
+    <tr><td>« git n'est pas reconnu » / « command not found »</td><td>Le terminal était déjà ouvert pendant l'installation. Fermer TOUS les terminaux et en rouvrir un. Si le problème persiste sur Windows : réinstaller Git en laissant l'option PATH cochée, puis redémarrer l'ordinateur.</td></tr>
+    <tr><td><code>node -v</code> affiche une version très ancienne (v12, v14…)</td><td>Une vieille installation traîne. Réinstaller la version LTS depuis nodejs.org : elle remplacera l'ancienne.</td></tr>
+    <tr><td>L'installation demande des droits administrateur que vous n'avez pas</td><td>Poste d'entreprise ou d'école verrouillé : contacter le support informatique AVANT la séance 1, ou apporter un ordinateur personnel.</td></tr>
+    <tr><td>L'antivirus ou le réseau d'entreprise bloque un téléchargement</td><td>Télécharger uniquement depuis les sites officiels (code.visualstudio.com, git-scm.com, nodejs.org). Sur un réseau d'entreprise avec proxy, prévenir le formateur : il existe des réglages spécifiques.</td></tr>
+    <tr><td>Live Server ouvre une page blanche</td><td>Vous avez ouvert un fichier isolé au lieu d'un dossier. Dans VS Code : Fichier → Ouvrir le dossier, puis clic droit sur <code>index.html</code> → « Open with Live Server ».</td></tr>
+    <tr><td>Sur Mac : « xcrun: error »</td><td>Taper <code>xcode-select --install</code> dans le Terminal et accepter l'installation des outils en ligne de commande.</td></tr>
+  </table>
+
+  <div class="note"><strong>Toujours bloqué ?</strong>Ce n'est pas grave et c'est même prévu : notez le message d'erreur exact (photo ou copier-coller) et apportez-le à la séance 1 — un créneau d'assistance est prévu. Ne perdez pas votre soirée dessus.</div>
+</div>
+
+
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Séance 14 / 15 — Debugging &amp; clean code. Niveau Intermédiaire · 2h de pratique · Semaine 7 — Assembler &amp; fiabiliser.">
+<meta property="og:title" content="Séance 14 — Debugging &amp; clean code">
+<meta property="og:description" content="Séance 14 / 15 — Debugging &amp; clean code. Niveau Intermédiaire · 2h de pratique · Semaine 7 — Assembler &amp; fiabiliser.">
+<meta property="og:type" content="article">
+<title>Séance 14 — Debugging &amp; clean code — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="seance-14" data-root="../" class="has-hero">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Séance 14 · Intermédiaire</span>
+    </div>
+    <div class="wrap">
+      <div class="lesson-hero" style="--mod:var(--c-deploy)">
+        <div class="lh-breadcrumb"><a href="../index.html">Accueil</a> › <a href="../index.html#programme">Semaine 7 — Assembler & fiabiliser</a> › Séance 14</div>
+        <h1>Debugging &amp; clean code</h1>
+        <div class="lh-meta">
+          <span class="lh-chip"><b>Séance 14</b> / 15</span>
+          <span class="lh-chip">Pratique : <b>2h</b></span>
+          <span class="lh-chip">Lecture : <b>~5 min</b></span>
+          <span class="lh-chip diff-intermediaire">Niveau : <b>Intermédiaire</b></span>
+        </div>
+        <div class="lh-prereq"><b>Prérequis</b>Séance 13 (application fullstack fonctionnelle).</div>
+        <div class="lh-objectives"><b>À la fin de cette séance, vous saurez</b><ul><li>Traduire les messages d'erreur les plus fréquents en français simple</li><li>Appliquer l'arbre de diagnostic : le bon outil pour chaque type de panne</li><li>Rédiger un rapport de bug complet (symptôme, erreur, code, essais)</li><li>Reconnaître du code propre pour l'exiger de l'IA</li></ul></div>
+      </div>
+      <section class="session" id="s14" style="--mod:var(--c-deploy)">
+  <div class="session-head">
+    <span class="session-num">SÉANCE 14</span>
+    <h2>Debugging & clean code — fiabiliser son travail</h2>
+    <span class="session-dur">2h</span>
+  </div>
+  <div class="session-body">
+    <div class="essentiel"><strong>Le minimum à comprendre</strong>
+    La compétence qui rend autonome : devant un problème, avoir une <b>méthode</b> au lieu de la panique. Lire un message d'erreur (il dit presque toujours où et quoi). Trouver la couche fautive. Écrire un bon rapport de bug pour l'IA. Et côté qualité : reconnaître du code propre pour savoir l'exiger de l'IA.</div>
+
+    <div class="analogie"><strong>L'image mentale — le médecin, pas le magicien</strong>
+    Déboguer, c'est un diagnostic médical : le symptôme (ce que je vois) → l'examen (console, Network, diff) → l'hypothèse (quelle couche ?) → le test (une modification à la fois) → le traitement. Le mauvais réflexe : tout changer au hasard, ou dire à l'IA "ça marche pas" sans détails — le médecin ne peut rien pour un patient qui dit juste "j'ai mal".</div>
+
+    <h3 id="deroule">Déroulé</h3>
+    <table>
+      <tr><th>Durée</th><th>Contenu</th></tr>
+      <tr><td class="t">30 min</td><td><b>Lire les messages d'erreur</b> — dissection des erreurs les plus fréquentes de la vraie vie : <code>undefined is not a function</code>, <code>Cannot read properties of undefined</code>, 404, 500, CORS, module introuvable, port déjà utilisé. Pour chacune : ce qu'elle veut vraiment dire, et où regarder en premier. La stack trace rendue simple : chercher la première ligne qui parle de VOTRE fichier, ignorer le reste.</td></tr>
+      <tr><td class="t">20 min</td><td><b>La méthode de diagnostic</b> — l'arbre de décision, distribué en poster à garder : ça casse à l'écran ? → console du navigateur. La donnée n'arrive pas ? → Network. La requête part mais échoue ? → console du serveur. La donnée est fausse ? → Atlas. Et le <code>console.log</code> stratégique : poser des repères pour voir jusqu'où "le colis" est arrivé.</td></tr>
+      <tr><td class="t">20 min</td><td><b>Clean code — reconnaître le propre</b> — les 4 signes d'un code propre : des noms qui disent ce qu'ils font (<code>calculerTotalMensuel</code> plutôt que <code>calc2</code>), des fonctions courtes qui font une seule chose, pas de copier-coller (si on se répète, on extrait), des composants découpés. Comparaison côte à côte du même code en version sale et en version propre. Le but : savoir <b>demander</b> un refactoring et <b>juger</b> le résultat.</td></tr>
+      <tr><td class="t">40 min</td><td><b>Atelier "urgences"</b> — 4 applications cassées, une panne chacune, de plus en plus difficiles. En binômes : diagnostic avec la méthode, rapport de bug écrit (symptôme, localisation, hypothèse), puis correction — avec l'IA en dernier recours seulement. Débriefing : quelle stratégie a été la plus rapide ?</td></tr>
+      <tr><td class="t">10 min</td><td><b>Lancement du sprint final</b> — d'ici la séance 15 : terminer les fonctionnalités de son application, et lui faire subir un refactoring demandé à l'IA (et relu !). Distribution de la checklist de préparation au déploiement.</td></tr>
+    </table>
+
+    <h3 id="exercices">Exercices</h3>
+    <ol class="exos">
+      <li><strong>Traduire l'erreur <span class="tag solo">Solo</span></strong>
+        <em>10 messages d'erreur réels sont projetés. Pour chacun : 1) dire en une phrase simple ce qui se passe. 2) Dire dans quelle couche chercher. Score sur 10.</em></li>
+      <li><strong>Le rapport de bug parfait <span class="tag ia">Avec IA</span></strong>
+        <em>Pour une des pannes de l'atelier : écrire le prompt de débogage complet (symptôme + erreur exacte + code concerné + ce qui a été tenté). Puis envoyer à l'IA la version complète ET la version "ça marche pas". Comparer la qualité des deux réponses.</em></li>
+      <li><strong>Le refactoring supervisé <span class="tag ia">Avec IA</span></strong>
+        <em>1) Demander à l'IA de nettoyer votre plus gros composant "SANS changer le comportement". 2) Relire le diff en entier. 3) Retester toutes les fonctionnalités. 4) Commit.</em></li>
+      <li><strong>L'œil du relecteur <span class="tag solo">Solo</span> <span class="tag maison">Maison</span></strong>
+        <em>Sur un fichier volontairement sale fourni par le formateur : entourer 5 problèmes de propreté (mauvais noms, fonction trop longue, code copié-collé) — sans rien corriger. On muscle l'œil, pas la main.</em></li>
+      <li><strong>Le sprint final <span class="tag ia">Avec IA</span> <span class="tag maison">Maison</span></strong>
+        <em>Terminer les fonctionnalités restantes de votre application avec la boucle, et cocher la checklist de préparation au déploiement.</em></li>
+    </ol>
+
+    <div class="livrable"><b>Livrables :</b> l'arbre de diagnostic affiché à votre poste · 4 rapports de bug écrits pendant l'atelier · l'application nettoyée, testée et prête à être mise en ligne.</div>
+
+    <div class="pitfalls"><strong>Pièges de débutant — à éviter cette semaine</strong><ul><li>Tout changer au hasard en espérant que ça reparte : une modification à la fois, comme le médecin.</li><li>Dire à l'IA « ça marche pas » sans symptôme ni erreur : elle ne peut pas deviner.</li><li>Ignorer la première ligne du message d'erreur — c'est presque toujours elle qui dit où et quoi.</li></ul></div><div class="lesson-prompt"><div class="lesson-prompt-head">Prompt IA de la séance — à copier tel quel</div><div class="lesson-prompt-text">J&#x27;ai un bug. Symptôme : [décrire ce que vous voyez]. Erreur exacte : [coller le message complet]. Code concerné : [coller]. Ce que j&#x27;ai déjà vérifié : [décrire]. Donne-moi les causes possibles, de la plus probable à la moins probable.</div></div>
+    <div class="memo">
+      <div class="memo-title">Mémo de la séance — l'arbre de diagnostic</div>
+      <table>
+        <tr><td>Ça casse à l'écran</td><td>→ Console du navigateur (F12).</td></tr>
+        <tr><td>La donnée n'arrive pas</td><td>→ Onglet Network : la requête est-elle partie ? Avec quel statut ?</td></tr>
+        <tr><td>La requête part mais échoue (500)</td><td>→ Console du serveur (le terminal d'Express).</td></tr>
+        <tr><td>La donnée est fausse ou absente</td><td>→ Interface Atlas : qu'y a-t-il vraiment dans la base ?</td></tr>
+        <tr><td>"undefined is not a function"</td><td>→ On appelle quelque chose qui n'existe pas : faute de frappe ou mauvais import.</td></tr>
+        <tr><td>"Cannot read properties of undefined"</td><td>→ On lit une propriété d'une chose vide : la donnée n'est pas encore arrivée.</td></tr>
+        <tr><td>Un bon rapport de bug</td><td>Symptôme + erreur exacte + code concerné + ce qu'on a déjà essayé.</td></tr>
+        <tr><td>Code propre</td><td>Bons noms · fonctions courtes · pas de copier-coller · composants découpés.</td></tr>
+      </table>
+    </div>
+
+    <div class="oto">
+      <strong>Questions one-to-one (validation orale)</strong>
+      <ol>
+        <li>Récite-moi l'arbre de diagnostic : pour chaque type de problème, où regardes-tu ?</li>
+        <li>Que veut dire "Cannot read properties of undefined" ?</li>
+        <li>Quels sont les 4 éléments d'un bon rapport de bug ?</li>
+        <li>Donne-moi deux signes d'un code propre, et deux signes d'un code sale.</li>
+      </ol>
+      <p>Si vous savez répondre aux 4 questions sans hésiter, la séance est acquise.</p>
+    </div>
+  </div>
+</section>
+<div class="complete-wrap" id="complete-slot"></div>
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

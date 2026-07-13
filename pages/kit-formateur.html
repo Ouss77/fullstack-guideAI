@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Annexe de la formation — Kit du formateur — matériel des ateliers.">
+<meta property="og:title" content="Kit du formateur — matériel des ateliers">
+<meta property="og:description" content="Annexe de la formation — Kit du formateur — matériel des ateliers.">
+<meta property="og:type" content="article">
+<title>Kit du formateur — matériel des ateliers — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="kit-formateur" data-root="../">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Kit du formateur — matériel des ateliers</span>
+    </div>
+    <div class="wrap">
+
+<div class="chapter">
+  <div class="eyebrow">Annexe · réservée au formateur (les étudiants peuvent la lire APRÈS les ateliers)</div>
+  <h2>Kit du formateur — le matériel des ateliers, prêt à l'emploi</h2>
+  <p class="intro">Tout le matériel que le programme suppose « fourni » : les extraits de lecture de la séance 4, le quiz des statuts, les pannes à introduire aux séances 13 et 14, les messages d'erreur à projeter. Corrigés inclus.</p>
+
+  <h4>Séance 4 — les 6 extraits de l'atelier lecture</h4>
+  <p>Faire lire en silence, prédire, expliquer au voisin, puis vérifier dans la console. Corrigé sous chaque extrait.</p>
+
+  <div class="kit-code">// Extrait 1
+function calculerTotal(depenses) {
+  let total = 0;
+  for (const d of depenses) {
+    total = total + d.montant;
+  }
+  return total;
+}</div>
+  <p class="kit-answer"><b>Corrigé</b> — Additionne le champ <code>montant</code> de chaque élément et retourne la somme. <code>calculerTotal([{montant: 10}, {montant: 5}])</code> → <code>15</code>.</p>
+
+  <div class="kit-code">// Extrait 2
+const estEmailValide = (email) => {
+  return email.includes("@") && email.includes(".");
+};</div>
+  <p class="kit-answer"><b>Corrigé</b> — Retourne vrai si le texte contient un « @ » ET un point. Question bonus à poser : ce test est-il parfait ? (Non : « @. » passe. Bonne occasion de parler des limites d'une validation simple.)</p>
+
+  <div class="kit-code">// Extrait 3
+function formaterDate(dateTexte) {
+  const [annee, mois, jour] = dateTexte.split("-");
+  return jour + "/" + mois + "/" + annee;
+}</div>
+  <p class="kit-answer"><b>Corrigé</b> — Transforme « 2026-07-04 » en « 04/07/2026 » : découpe sur les tirets, puis ré-assemble dans l'ordre français.</p>
+
+  <div class="kit-code">// Extrait 4
+const trouverParId = (liste, id) => liste.find(element => element.id === id);</div>
+  <p class="kit-answer"><b>Corrigé</b> — Retourne L'élément dont l'id correspond, ou <code>undefined</code> si aucun. Une seule ligne : parfaite pour vérifier la lecture des fonctions flèche.</p>
+
+  <div class="kit-code">// Extrait 5
+function compterParCategorie(elements, categorie) {
+  const filtres = elements.filter(e => e.categorie === categorie);
+  return filtres.length;
+}</div>
+  <p class="kit-answer"><b>Corrigé</b> — Compte les éléments d'une catégorie donnée : d'abord un filtre, puis la longueur du résultat.</p>
+
+  <div class="kit-code">// Extrait 6
+const nomsEnMajuscules = (contacts) =>
+  contacts.map(c => c.nom.toUpperCase());</div>
+  <p class="kit-answer"><b>Corrigé</b> — Retourne une NOUVELLE liste contenant uniquement les noms, en majuscules. Souligner : la liste d'origine n'est pas modifiée.</p>
+
+  <h4>Séance 4 — « Trouver l'intrus » (une fonction sur trois est boguée)</h4>
+  <div class="kit-code">// A
+function estMajeur(age) { return age >= 18; }
+
+// B — L'INTRUS
+function estGratuit(montant) { return montant < 0; }
+
+// C
+function estVide(liste) { return liste.length === 0; }</div>
+  <p class="kit-answer"><b>Corrigé</b> — B est bogué : un article gratuit a un montant ÉGAL à zéro, la comparaison devrait être <code>montant === 0</code> (ou <code>&lt;=</code> selon la règle métier). A et C sont corrects. Le bug est une logique inversée plausible : exactement le genre d'erreur que produit une IA pressée.</p>
+
+  <h4>Séance 11 — le quiz des statuts (avec corrigé)</h4>
+  <table>
+    <tr><th>Situation</th><th>Statut</th></tr>
+    <tr><td>GET de la liste : tout va bien</td><td class="t">200</td></tr>
+    <tr><td>POST : l'élément a été créé</td><td class="t">201</td></tr>
+    <tr><td>POST : le body est vide ou le champ obligatoire manque</td><td class="t">400</td></tr>
+    <tr><td>GET /api/elements/999 : cet id n'existe pas</td><td class="t">404</td></tr>
+    <tr><td>La base de données est injoignable, le serveur plante</td><td class="t">500</td></tr>
+    <tr><td>DELETE réussi</td><td class="t">200</td></tr>
+    <tr><td>PUT avec un montant en texte (« abc ») refusé par le schéma</td><td class="t">400</td></tr>
+    <tr><td>L'URL demandée ne correspond à aucune route</td><td class="t">404</td></tr>
+    <tr><td>GET avec un filtre qui ne trouve rien (liste vide)</td><td class="t">200 — une liste vide est une réponse valide !</td></tr>
+    <tr><td>Requête sans la clé API (si l'annexe sécurité est appliquée)</td><td class="t">401</td></tr>
+  </table>
+
+  <h4>Séance 13 — les 3 pannes à introduire (une par couche)</h4>
+  <table>
+    <tr><th>Panne à introduire discrètement</th><th>Symptôme observé</th><th>Preuve attendue de l'étudiant</th></tr>
+    <tr><td><b>Frontend</b> — dans le fetch du composant, changer le port de l'API (3000 → 3001)</td><td>Liste vide + erreur réseau en console</td><td>Onglet Network : la requête part vers le mauvais port et échoue — la panne est côté React.</td></tr>
+    <tr><td><b>API</b> — commenter la route DELETE dans le serveur</td><td>La suppression ne fait rien</td><td>Network : la requête DELETE part et revient en 404 — le front va bien, la route n'existe plus.</td></tr>
+    <tr><td><b>Base</b> — renommer un champ dans le schéma Mongoose (montant → prix)</td><td>Les éléments se créent mais le montant n'apparaît plus</td><td>Atlas : les documents n'ont plus de champ montant — front et API vont bien, le schéma diverge.</td></tr>
+  </table>
+
+  <h4>Séance 14 — les 4 applications cassées de l'atelier « urgences »</h4>
+  <table>
+    <tr><th>N°</th><th>Panne à introduire</th><th>Ce que l'étudiant doit trouver</th></tr>
+    <tr><td class="t">1</td><td>Remplacer <code>setElements([...elements, nouveau])</code> par <code>elements.push(nouveau)</code></td><td>Le bug classique de la séance 9 : mutation directe de l'état, l'écran ne se redessine pas. Facile.</td></tr>
+    <tr><td class="t">2</td><td>Supprimer le <code>await</code> devant <code>res.json()</code> ou <code>fetch(...)</code></td><td>La donnée affichée est une « promesse », pas le contenu. Moyen — se voit au console.log.</td></tr>
+    <tr><td class="t">3</td><td>Faute de frappe dans une propriété affichée : <code>element.montan</code></td><td>Colonne vide sans aucune erreur — le plus sournois : JavaScript retourne undefined en silence.</td></tr>
+    <tr><td class="t">4</td><td>Dans la route GET, interroger une collection inexistante (faute dans le nom du modèle) → 500</td><td>Le front affiche l'état d'erreur ; console serveur : la vraie cause. Difficile — traverse deux couches.</td></tr>
+  </table>
+
+  <h4>Séance 14 — les 10 messages d'erreur à projeter (avec traduction)</h4>
+  <table>
+    <tr><th>Message</th><th>Traduction + où chercher</th></tr>
+    <tr><td><code>undefined is not a function</code></td><td>On appelle quelque chose qui n'existe pas (faute de frappe, mauvais import) → console navigateur, la ligne indiquée.</td></tr>
+    <tr><td><code>Cannot read properties of undefined (reading 'map')</code></td><td>On fait .map sur une donnée pas encore arrivée → initialiser l'état à [] ou vérifier le chargement.</td></tr>
+    <tr><td><code>404 Not Found</code></td><td>L'adresse demandée n'existe pas → Network : comparer l'URL appelée et la route définie.</td></tr>
+    <tr><td><code>500 Internal Server Error</code></td><td>Le serveur a planté → console du serveur, la vraie erreur y est écrite.</td></tr>
+    <tr><td><code>blocked by CORS policy</code></td><td>Le navigateur bloque un appel entre deux adresses → package cors côté Express (séance 13).</td></tr>
+    <tr><td><code>Cannot find module 'express'</code></td><td>Dépendance non installée → <code>npm install</code> dans le bon dossier.</td></tr>
+    <tr><td><code>EADDRINUSE: address already in use :::3000</code></td><td>Un ancien serveur tourne encore sur ce port → fermer l'autre terminal ou tuer le processus.</td></tr>
+    <tr><td><code>Unexpected token '&lt;' in JSON</code></td><td>On a reçu du HTML (souvent une page d'erreur) là où on attendait du JSON → regarder la réponse dans Network.</td></tr>
+    <tr><td><code>MongooseError: buffering timed out</code></td><td>La base est injoignable → chaîne de connexion, accès réseau Atlas, .env chargé ?</td></tr>
+    <tr><td><code>ValidationError: montant: Path `montant` is required</code></td><td>Le schéma refuse un document incomplet → le body de la requête n'envoie pas ce champ.</td></tr>
+  </table>
+
+  <h4>Logistique — les 3 gestes qui sauvent une session</h4>
+  <div class="checklist">
+    <li><b>J-7 :</b> envoyer aux étudiants le lien vers l'annexe « Préparer son poste » — c'est 30 minutes de gagnées à la séance 1, et les postes verrouillés sont détectés à temps.</li>
+    <li><b>Backend de secours :</b> garder un dépôt propre de l'état fin de séance 12 (API + Atlas fonctionnels), prêt à cloner pour tout étudiant dont le projet est bancal au moment de la séance 13 — la plus dense du programme.</li>
+    <li><b>Rythme des ateliers :</b> aux séances 13 et 14, faire tourner les binômes entre les pannes plutôt que de laisser chacun buter longtemps sur la même — l'objectif est de voir plusieurs diagnostics, pas de souffrir sur un seul.</li>
+  </div>
+</div>
+
+
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

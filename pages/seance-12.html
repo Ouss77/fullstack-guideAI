@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Séance 12 / 15 — Bases de données — MongoDB &amp; SQL. Niveau Intermédiaire · 2h de pratique · Semaine 6 — Le backend.">
+<meta property="og:title" content="Séance 12 — Bases de données — MongoDB &amp; SQL">
+<meta property="og:description" content="Séance 12 / 15 — Bases de données — MongoDB &amp; SQL. Niveau Intermédiaire · 2h de pratique · Semaine 6 — Le backend.">
+<meta property="og:type" content="article">
+<title>Séance 12 — Bases de données — MongoDB &amp; SQL — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="seance-12" data-root="../" class="has-hero">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Séance 12 · Intermédiaire</span>
+    </div>
+    <div class="wrap">
+      <div class="lesson-hero" style="--mod:var(--c-db)">
+        <div class="lh-breadcrumb"><a href="../index.html">Accueil</a> › <a href="../index.html#programme">Semaine 6 — Le backend</a> › Séance 12</div>
+        <h1>Bases de données — MongoDB &amp; SQL</h1>
+        <div class="lh-meta">
+          <span class="lh-chip"><b>Séance 12</b> / 15</span>
+          <span class="lh-chip">Pratique : <b>2h</b></span>
+          <span class="lh-chip">Lecture : <b>~6 min</b></span>
+          <span class="lh-chip diff-intermediaire">Niveau : <b>Intermédiaire</b></span>
+        </div>
+        <div class="lh-prereq"><b>Prérequis</b>Séance 11 (votre API Express fonctionne en mémoire).</div>
+        <div class="lh-objectives"><b>À la fin de cette séance, vous saurez</b><ul><li>Expliquer la différence SQL / NoSQL avec l'image du classeur et de l'armoire</li><li>Lire les 4 verbes Mongoose et donner leur équivalent SQL</li><li>Lire des requêtes SQL simples (SELECT, INSERT, UPDATE, DELETE)</li><li>Protéger la chaîne de connexion dans .env, hors de GitHub</li></ul></div>
+      </div>
+      <section class="session" id="s12" style="--mod:var(--c-db)">
+  <div class="session-head">
+    <span class="session-num">SÉANCE 12</span>
+    <h2>Bases de données — MongoDB & le monde SQL</h2>
+    <span class="session-dur">2h</span>
+  </div>
+  <div class="session-body">
+    <div class="essentiel"><strong>Le minimum à comprendre</strong>
+    Comprendre où les données vivent pour de bon. Connaître les <b>deux grandes familles</b> de bases (SQL et NoSQL) pour comprendre de quoi parle l'IA quand elle les mentionne. Savoir lire les 4 opérations Mongoose que l'IA écrira dans toutes vos routes. Et la règle de sécurité n°1 : la chaîne de connexion est un secret — elle vit dans <code>.env</code>, jamais sur GitHub.</div>
+
+    <div class="analogie"><strong>L'image mentale — le classeur et l'armoire</strong>
+    <b>MongoDB</b> est un classeur de fiches souples : une <b>collection</b> = un tiroir ("elements"), un <b>document</b> = une fiche. Et une fiche ressemble exactement à vos objets JSON de la séance 5 — c'est pour ça qu'on le choisit ici. <b>SQL</b> (MySQL, PostgreSQL) est une armoire de tableaux stricts : chaque <b>table</b> a des colonnes fixes, chaque enregistrement est une ligne qui doit s'y conformer, et on l'interroge dans un langage dédié. Deux philosophies, les mêmes usages : stocker, chercher, modifier, supprimer.</div>
+
+    <h3 id="deroule">Déroulé</h3>
+    <table>
+      <tr><th>Durée</th><th>Contenu</th></tr>
+      <tr><td class="t">15 min</td><td><b>Pourquoi une base de données</b> — le problème du "redémarrage cruel" de la séance 11 : la mémoire du serveur s'efface. La base de données est le disque dur de l'application. Sa place dans le schéma du restaurant (le garde-manger), et pourquoi seul le backend lui parle — jamais le navigateur directement.</td></tr>
+      <tr><td class="t">25 min</td><td><b>Le monde SQL — le comprendre pour de vrai</b> — les bases relationnelles (MySQL, PostgreSQL, SQLite) dominent le monde professionnel : les données sont rangées dans des tables strictes, reliées entre elles. Lecture commentée de vraies requêtes : <code>SELECT * FROM elements WHERE categorie = 'X'</code> (chercher), <code>INSERT INTO ... VALUES ...</code> (créer), <code>UPDATE</code>, <code>DELETE FROM</code>. Objectif : reconnaître du SQL quand l'IA en produit, et comprendre quand elle recommande PostgreSQL. Quand choisir quoi : SQL pour des données très structurées et reliées entre elles ; MongoDB pour des documents souples, un démarrage rapide, et la proximité avec JavaScript.</td></tr>
+      <tr><td class="t">20 min</td><td><b>MongoDB Atlas</b> — créer son cluster gratuit dans le cloud, l'explorer avec l'interface visuelle (voir ses données comme dans un tableur !), récupérer la chaîne de connexion, la ranger dans <code>.env</code> + vérifier <code>.gitignore</code>. Règle absolue : un secret qui part sur GitHub est un secret volé.</td></tr>
+      <tr><td class="t">20 min</td><td><b>Lire du Mongoose</b> — le schéma de votre ressource (le gabarit de la fiche : champs, types, obligatoire ou non), puis les 4 verbes dans les routes : <code>find()</code>, <code>create()</code>, <code>findByIdAndUpdate()</code>, <code>findByIdAndDelete()</code> — avec, écrit au tableau à côté de chacun, son équivalent SQL. Le mot <code>await</code> devant chaque appel : la base est au bout d'un réseau, on attend sa réponse (comme en séance 10).</td></tr>
+      <tr><td class="t">30 min</td><td><b>Atelier fil rouge</b> — avec la boucle IA : brancher l'API de la séance 11 sur Atlas. Créer des données à Thunder Client, <b>les voir apparaître dans l'interface Atlas</b>, redémarrer le serveur : elles sont toujours là. Moment de satisfaction garanti.</td></tr>
+      <tr><td class="t">10 min</td><td><b>Relecture sécurité</b> — vérification croisée en binômes : le <code>.env</code> existe, le <code>.gitignore</code> le mentionne, et aucun secret n'apparaît dans <code>git diff</code> ni sur GitHub.</td></tr>
+    </table>
+
+    <h3 id="exercices">Exercices</h3>
+    <ol class="exos">
+      <li><strong>Le gabarit de vos fiches <span class="tag solo">Solo</span></strong>
+        <em>1) Écrire en français le schéma de votre ressource : la liste des champs, leur type (texte, nombre, date, vrai/faux), et s'ils sont obligatoires. 2) Le faire traduire en schéma Mongoose par l'IA. 3) Relire et corriger si besoin.</em></li>
+      <li><strong>L'aller-retour complet <span class="tag solo">Solo</span></strong>
+        <em>1) Créer une fiche avec POST à Thunder Client. 2) La retrouver dans l'interface Atlas. 3) La modifier à la main dans Atlas. 4) Refaire un GET : la modification apparaît. Vous venez de toucher chaque maillon de la chaîne.</em></li>
+      <li><strong>La traduction SQL <span class="tag solo">Solo</span></strong>
+        <em>Pour chacune de vos 4 routes, écrire sur papier la requête SQL équivalente. Exemple : votre <code>Element.find()</code> → <code>SELECT * FROM elements;</code>. Le formateur corrige. C'est votre premier vrai pas dans le monde SQL.</em></li>
+      <li><strong>Lire du SQL généré <span class="tag ia">Avec IA</span> <span class="tag maison">Maison</span></strong>
+        <em>Demander à l'IA : « Voici mon schéma Mongoose : [...]. Montre-moi la table SQL équivalente (CREATE TABLE) et les 4 requêtes CRUD correspondantes, avec une phrase d'explication par requête. » Lire et annoter la réponse.</em></li>
+      <li><strong>L'audit de secret <span class="tag maison">Maison</span></strong>
+        <em>Sur le dépôt GitHub d'un binôme : vérifier qu'aucune chaîne de connexion ne s'y trouve (regarder aussi les anciens commits). Rapporter le résultat à la séance suivante.</em></li>
+    </ol>
+
+    <div class="livrable"><b>Livrables :</b> l'API branchée sur MongoDB Atlas — les données survivent au redémarrage · le tableau de correspondance Mongoose ↔ SQL rempli de votre main · l'audit de sécurité des secrets validé.</div>
+
+    <div class="pitfalls"><strong>Pièges de débutant — à éviter cette semaine</strong><ul><li>Coller la chaîne de connexion en dur dans le code « juste pour tester » : elle finira sur GitHub.</li><li>Oublier await devant Element.find() : la base est au bout d'un réseau, on attend sa réponse.</li><li>Confondre collection (le tiroir) et document (la fiche).</li></ul></div><div class="lesson-prompt"><div class="lesson-prompt-head">Prompt IA de la séance — à copier tel quel</div><div class="lesson-prompt-text">Voici mon schéma Mongoose : [coller]. Montre-moi la table SQL équivalente (CREATE TABLE) et les 4 requêtes CRUD correspondantes, avec une phrase d&#x27;explication par requête.</div></div>
+    <div class="memo">
+      <div class="memo-title">Mémo de la séance — Mongoose ↔ SQL</div>
+      <table>
+        <tr><td>Collection ↔ Table</td><td>Le tiroir de fiches ↔ le tableau strict.</td></tr>
+        <tr><td>Document ↔ Ligne</td><td>Une fiche ↔ une ligne du tableau.</td></tr>
+        <tr><td>Element.find()</td><td>SQL : SELECT * FROM elements;</td></tr>
+        <tr><td>Element.find({categorie: "X"})</td><td>SQL : SELECT * FROM elements WHERE categorie = 'X';</td></tr>
+        <tr><td>Element.create({...})</td><td>SQL : INSERT INTO elements (...) VALUES (...);</td></tr>
+        <tr><td>Element.findByIdAndUpdate(id, {...})</td><td>SQL : UPDATE elements SET ... WHERE id = ...;</td></tr>
+        <tr><td>Element.findByIdAndDelete(id)</td><td>SQL : DELETE FROM elements WHERE id = ...;</td></tr>
+        <tr><td>.env + .gitignore</td><td>La chaîne de connexion est un secret : jamais sur GitHub.</td></tr>
+      </table>
+    </div>
+
+    <div class="oto">
+      <strong>Questions one-to-one (validation orale)</strong>
+      <ol>
+        <li>Explique-moi la différence entre SQL et MongoDB avec l'image du classeur et de l'armoire.</li>
+        <li>Que fait cette requête : <code>SELECT * FROM depenses WHERE montant > 100;</code> ?</li>
+        <li>Pourquoi met-on await devant Element.find() ?</li>
+        <li>Où ranges-tu la chaîne de connexion, et pourquoi pas dans le code ?</li>
+      </ol>
+      <p>Si vous savez répondre aux 4 questions sans hésiter, la séance est acquise.</p>
+    </div>
+  </div>
+</section>
+<div class="complete-wrap" id="complete-slot"></div>
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Séance 11 / 15 — Express &amp; API REST. Niveau Intermédiaire · 2h de pratique · Semaine 6 — Le backend.">
+<meta property="og:title" content="Séance 11 — Express &amp; API REST">
+<meta property="og:description" content="Séance 11 / 15 — Express &amp; API REST. Niveau Intermédiaire · 2h de pratique · Semaine 6 — Le backend.">
+<meta property="og:type" content="article">
+<title>Séance 11 — Express &amp; API REST — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="seance-11" data-root="../" class="has-hero">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Séance 11 · Intermédiaire</span>
+    </div>
+    <div class="wrap">
+      <div class="lesson-hero" style="--mod:var(--c-node)">
+        <div class="lh-breadcrumb"><a href="../index.html">Accueil</a> › <a href="../index.html#programme">Semaine 6 — Le backend</a> › Séance 11</div>
+        <h1>Express &amp; API REST</h1>
+        <div class="lh-meta">
+          <span class="lh-chip"><b>Séance 11</b> / 15</span>
+          <span class="lh-chip">Pratique : <b>2h</b></span>
+          <span class="lh-chip">Lecture : <b>~5 min</b></span>
+          <span class="lh-chip diff-intermediaire">Niveau : <b>Intermédiaire</b></span>
+        </div>
+        <div class="lh-prereq"><b>Prérequis</b>Séances 4-5 (JavaScript) et 7 (boucle IA).</div>
+        <div class="lh-objectives"><b>À la fin de cette séance, vous saurez</b><ul><li>Dessiner le tableau des routes de votre API avant toute génération</li><li>Lire une route Express : verbe + chemin + fonction (req, res)</li><li>Tester chaque route à Thunder Client, sans frontend</li><li>Choisir le bon code de statut (200, 201, 400, 404, 500)</li></ul></div>
+      </div>
+      <section class="session" id="s11" style="--mod:var(--c-node)">
+  <div class="session-head">
+    <span class="session-num">SÉANCE 11</span>
+    <h2>Express & API REST — votre propre cuisine</h2>
+    <span class="session-dur">2h</span>
+  </div>
+  <div class="session-body">
+    <div class="essentiel"><strong>Le minimum à comprendre</strong>
+    Jusqu'ici, vous utilisiez les API des autres. Maintenant, vous construisez la vôtre. À comprendre : une API est une <b>liste de portes d'entrée</b> (les routes). Chaque porte accepte un verbe (GET lire, POST créer, PUT modifier, DELETE supprimer) et répond du JSON avec un code de statut. Savoir lire un fichier de routes Express, c'est savoir lire le menu de sa propre cuisine.</div>
+
+    <div class="analogie"><strong>L'image mentale — le carnet de commandes</strong>
+    Chaque route est une ligne du carnet : <code>GET /api/elements</code> = "la liste, s'il vous plaît". <code>POST /api/elements</code> = "ajoutez celui-ci" (les détails dans le <code>body</code>). <code>DELETE /api/elements/12</code> = "retirez le n°12". Les codes de statut sont les réponses de la cuisine : 200 "voilà", 201 "c'est créé", 400 "commande illisible", 404 "connais pas", 500 "problème en cuisine".</div>
+
+    <h3 id="deroule">Déroulé</h3>
+    <table>
+      <tr><th>Durée</th><th>Contenu</th></tr>
+      <tr><td class="t">20 min</td><td><b>Node & Express</b> — Node, c'est du JavaScript qui tourne hors du navigateur, sur une machine qui écoute. Un serveur Express minimal lu ligne par ligne (10 lignes suffisent) : importer, créer, définir une route, écouter un port. Démarrer et arrêter le serveur, lire ses messages dans le terminal.</td></tr>
+      <tr><td class="t">30 min</td><td><b>Lire des routes</b> — l'anatomie d'une route : le verbe + le chemin + la fonction <code>(req, res)</code>. Les trois endroits où le client met ses informations : <code>req.body</code> (ce qu'il envoie), <code>req.params</code> (l'identifiant dans l'adresse), <code>req.query</code> (les options après le <code>?</code>). Répondre : <code>res.json()</code> et <code>res.status()</code>. Lecture complète d'un fichier de routes écrit par une IA : c'est très répétitif — et c'est une bonne nouvelle.</td></tr>
+      <tr><td class="t">25 min</td><td><b>Tester son API sans frontend</b> — Thunder Client dans VS Code : envoyer des GET et des POST à la main, écrire un body JSON, lire les réponses et les codes de statut. Le réflexe du professionnel : tester la cuisine AVANT d'ouvrir la salle.</td></tr>
+      <tr><td class="t">45 min</td><td><b>Atelier fil rouge</b> — 1) dessiner sur papier les routes de VOTRE application (le cahier des charges). 2) Avec la boucle IA : faire générer l'API (les 4 routes sur votre ressource, données en mémoire pour l'instant). 3) Tester chaque route à Thunder Client. 4) Lire et annoter le code.</td></tr>
+    </table>
+
+    <h3 id="exercices">Exercices</h3>
+    <ol class="exos">
+      <li><strong>Dessiner son API <span class="tag solo">Solo</span></strong>
+        <em>Avant toute génération, remplir ce tableau pour votre application : | Verbe | Chemin | Ce qu'elle reçoit | Ce qu'elle renvoie | Statut si OK |. Exemple : | GET | /api/depenses | rien | la liste en JSON | 200 |. Ce tableau EST le cahier des charges à donner à l'IA.</em></li>
+      <li><strong>Interroger sa création <span class="tag solo">Solo</span></strong>
+        <em>À Thunder Client : 1) créer 3 éléments avec POST. 2) Les lister avec GET. 3) En supprimer un avec DELETE. 4) Essayer de récupérer un identifiant qui n'existe pas (on doit recevoir 404). Vérifier chaque code de statut.</em></li>
+      <li><strong>Le quiz des statuts <span class="tag solo">Solo</span></strong>
+        <em>10 situations sont dictées ("l'élément n'existe pas", "création réussie", "le body est vide"…). Pour chacune : donner le bon code de statut (200, 201, 400, 404 ou 500).</em></li>
+      <li><strong>La route de recherche <span class="tag ia">Avec IA</span> <span class="tag maison">Maison</span></strong>
+        <em>Faire ajouter une route <code>GET /api/elements?categorie=X</code> qui filtre les résultats (c'est le <code>filter</code> de la séance 5, mais côté serveur). La tester avec 3 valeurs différentes.</em></li>
+      <li><strong>Le redémarrage cruel <span class="tag solo">Solo</span></strong>
+        <em>1) Créer quelques éléments. 2) Redémarrer le serveur. 3) Constater : tout a disparu. 4) Noter le problème dans le README. C'est exactement ce que la séance 12 va résoudre.</em></li>
+    </ol>
+
+    <div class="livrable"><b>Livrables :</b> le tableau des routes de votre API dans <code>ARCHITECTURE.md</code> · l'API qui fonctionne, testée route par route à Thunder Client — mais avec des données encore volatiles.</div>
+
+    <div class="pitfalls"><strong>Pièges de débutant — à éviter cette semaine</strong><ul><li>Confondre req.body (le contenu envoyé) et req.params (l'identifiant dans l'adresse).</li><li>Oublier de redémarrer le serveur après une modification et croire que « ça ne marche pas ».</li><li>Tester seulement dans le navigateur : il ne sait faire que des GET — Thunder Client fait tout.</li></ul></div><div class="lesson-prompt"><div class="lesson-prompt-head">Prompt IA de la séance — à copier tel quel</div><div class="lesson-prompt-text">Voici le tableau des routes de mon API : [coller votre tableau]. Génère le serveur Express correspondant, avec les bons codes de statut, et explique chaque route en une phrase.</div></div>
+    <div class="memo">
+      <div class="memo-title">Mémo de la séance — Express & REST</div>
+      <table>
+        <tr><td>GET /api/elements</td><td>Lire la liste.</td></tr>
+        <tr><td>POST /api/elements</td><td>Créer un élément (les détails dans le body).</td></tr>
+        <tr><td>PUT /api/elements/:id</td><td>Modifier l'élément n° id.</td></tr>
+        <tr><td>DELETE /api/elements/:id</td><td>Supprimer l'élément n° id.</td></tr>
+        <tr><td>req.body</td><td>Ce que le client envoie (le contenu de la commande).</td></tr>
+        <tr><td>req.params.id</td><td>L'identifiant écrit dans l'adresse.</td></tr>
+        <tr><td>res.json(donnees)</td><td>Répondre avec du JSON.</td></tr>
+        <tr><td>res.status(404)</td><td>Choisir le code de la réponse.</td></tr>
+        <tr><td>200 · 201 · 400 · 404 · 500</td><td>OK · créé · demande invalide · introuvable · erreur serveur.</td></tr>
+      </table>
+    </div>
+
+    <div class="oto">
+      <strong>Questions one-to-one (validation orale)</strong>
+      <ol>
+        <li>Que veulent dire GET, POST, PUT et DELETE ? Donne un exemple avec ton application.</li>
+        <li>Quelle est la différence entre req.body et req.params ?</li>
+        <li>Je t'envoie une demande pour un élément qui n'existe pas : quel code de statut dois-je recevoir ?</li>
+        <li>Pourquoi teste-t-on l'API à Thunder Client avant de brancher le frontend ?</li>
+      </ol>
+      <p>Si vous savez répondre aux 4 questions sans hésiter, la séance est acquise.</p>
+    </div>
+  </div>
+</section>
+<div class="complete-wrap" id="complete-slot"></div>
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

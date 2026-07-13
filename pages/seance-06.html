@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Séance 06 / 15 — Anatomie d&#x27;une application. Niveau Intermédiaire · 2h de pratique · Semaine 3 — Données &amp; architecture.">
+<meta property="og:title" content="Séance 06 — Anatomie d&#x27;une application">
+<meta property="og:description" content="Séance 06 / 15 — Anatomie d&#x27;une application. Niveau Intermédiaire · 2h de pratique · Semaine 3 — Données &amp; architecture.">
+<meta property="og:type" content="article">
+<title>Séance 06 — Anatomie d&#x27;une application — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="seance-06" data-root="../" class="has-hero">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Séance 06 · Intermédiaire</span>
+    </div>
+    <div class="wrap">
+      <div class="lesson-hero" style="--mod:var(--c-arch)">
+        <div class="lh-breadcrumb"><a href="../index.html">Accueil</a> › <a href="../index.html#programme">Semaine 3 — Données & architecture</a> › Séance 06</div>
+        <h1>Anatomie d&#x27;une application</h1>
+        <div class="lh-meta">
+          <span class="lh-chip"><b>Séance 06</b> / 15</span>
+          <span class="lh-chip">Pratique : <b>2h</b></span>
+          <span class="lh-chip">Lecture : <b>~5 min</b></span>
+          <span class="lh-chip diff-intermediaire">Niveau : <b>Intermédiaire</b></span>
+        </div>
+        <div class="lh-prereq"><b>Prérequis</b>Séances 1 à 5 (vocabulaire, HTML, Git, bases JavaScript).</div>
+        <div class="lh-objectives"><b>À la fin de cette séance, vous saurez</b><ul><li>Vous orienter dans un projet inconnu en 10 minutes</li><li>Expliquer le rôle de package.json, node_modules, src/ et .env</li><li>Découper une application en écrans → blocs → données/actions</li><li>Suivre le fil d'exécution en remontant les imports</li></ul></div>
+      </div>
+      <section class="session" id="s6" style="--mod:var(--c-arch)">
+  <div class="session-head">
+    <span class="session-num">SÉANCE 06</span>
+    <h2>Anatomie d'une application — s'orienter dans un projet</h2>
+    <span class="session-dur">2h</span>
+  </div>
+  <div class="session-body">
+    <div class="essentiel"><strong>Le minimum à comprendre</strong>
+    Savoir ouvrir un projet inconnu (celui que l'IA vient de créer, ou un projet trouvé sur GitHub) et s'y retrouver en 10 minutes : par où l'exécution commence, où sont les écrans, où est la logique, où sont les données. C'est cette compétence qui sépare celui qui pilote l'IA de celui qui la subit.</div>
+
+    <div class="analogie"><strong>L'image mentale — la maison</strong>
+    Un projet est une maison : <code>package.json</code> est la fiche d'identité (le nom + la liste des matériaux, c'est-à-dire les dépendances). <code>node_modules</code> est l'entrepôt de matériaux (on n'y entre jamais). <code>src/</code> est l'espace de vie. <code>index.html</code> / <code>main.jsx</code> est la porte d'entrée. <code>components/</code> sont les pièces. <code>.env</code> est le coffre à secrets (jamais sur GitHub). <code>README.md</code> est le guide du visiteur.</div>
+
+    <h3 id="deroule">Déroulé</h3>
+    <table>
+      <tr><th>Durée</th><th>Contenu</th></tr>
+      <tr><td class="t">25 min</td><td><b>La carte d'un projet</b> — visite guidée, dossier par dossier, d'un vrai projet React, avec l'image de la maison. Le rôle de npm : <code>npm install</code> (livrer les matériaux listés dans package.json), <code>npm run dev</code> (allumer la maison). Pourquoi on ne met jamais <code>node_modules</code> ni <code>.env</code> sur GitHub.</td></tr>
+      <tr><td class="t">20 min</td><td><b>Suivre le fil</b> — partir de <code>index.html</code> → <code>main.jsx</code> → <code>App.jsx</code> → les composants, en suivant les imports avec le doigt. La question magique devant tout projet : <i>« par où ça commence ? »</i>. Deuxième repère : les noms de fichiers — un bon projet se lit comme un sommaire.</td></tr>
+      <tr><td class="t">20 min</td><td><b>Découper une application</b> — la méthode en trois niveaux, AVANT d'écrire la moindre ligne : découper son idée en <b>écrans</b>, chaque écran en <b>blocs</b>, chaque bloc en <b>données + actions</b>. Exercice au feutre sur la maquette du projet fil rouge. C'est ce découpage, morceau par morceau, qu'on donnera à l'IA — jamais "fais-moi l'application" d'un coup.</td></tr>
+      <tr><td class="t">15 min</td><td><b>Le DOM en 15 minutes — pas plus</b> — c'est quoi : la page vue comme un arbre d'objets vivants. À quoi ressemble sa manipulation à la main (<code>querySelector</code>, <code>addEventListener</code>) — juste assez pour comprendre ce que React va automatiser dès la séance 8. On ne s'attarde pas : le développement moderne ne touche presque plus au DOM à la main.</td></tr>
+      <tr><td class="t">40 min</td><td><b>Atelier "projet mystère"</b> — en binômes : un petit projet React inconnu à explorer avec une grille de questions : que fait cette application ? où est l'écran principal ? où sont chargées les données ? quel fichier ouvrir pour changer le titre ? où est la fonction de suppression ? Restitution en groupe : chacun raconte sa stratégie d'exploration.</td></tr>
+    </table>
+
+    <h3 id="exercices">Exercices</h3>
+    <ol class="exos">
+      <li><strong>Le plan de votre application <span class="tag solo">Solo</span></strong>
+        <em>Créer un fichier <code>ARCHITECTURE.md</code> et y écrire : 1) la liste des écrans de votre application (exemple : "Liste", "Ajout", "Statistiques"). 2) Pour chaque écran, ses blocs (exemple pour "Liste" : barre de recherche, cartes, compteur). 3) Pour chaque bloc, ses données et ses actions. Ce document guidera toutes vos demandes à l'IA.</em></li>
+      <li><strong>Orientation chronométrée <span class="tag solo">Solo</span></strong>
+        <em>Sur le projet mystère, le formateur dicte 5 modifications ("changer le titre", "changer la couleur du bouton"…). Pour chacune : trouver le bon fichier en moins de 2 minutes. On ne modifie rien — on s'oriente.</em></li>
+      <li><strong>node_modules ? <span class="tag solo">Solo</span></strong>
+        <em>1) Ouvrir le dossier <code>node_modules</code>. 2) Constater les milliers de dossiers. 3) Comprendre pourquoi il est dans <code>.gitignore</code>. 4) Le refermer pour toujours.</em></li>
+      <li><strong>Le guide touristique <span class="tag ia">Avec IA</span> <span class="tag maison">Maison</span></strong>
+        <em>1) Copier l'arborescence du projet mystère (la liste des dossiers et fichiers). 2) La coller à l'IA avec : « Explique-moi le rôle de chaque dossier et dis-moi par où commence l'exécution. » 3) Comparer avec ce que vous aviez trouvé seul pendant l'atelier.</em></li>
+      <li><strong>Lire un vrai dépôt GitHub <span class="tag maison">Maison</span></strong>
+        <em>1) Choisir un petit projet dans la liste fournie par le formateur. 2) Lire SEULEMENT son README et son arborescence. 3) Écrire 5 lignes : ce qu'il fait, par où il commence, et où vous chercheriez pour changer une couleur.</em></li>
+    </ol>
+
+    <div class="livrable"><b>Livrables :</b> le fichier <code>ARCHITECTURE.md</code> du projet (écrans → blocs → données/actions) commité · la grille du projet mystère remplie.</div>
+
+    <div class="pitfalls"><strong>Pièges de débutant — à éviter cette semaine</strong><ul><li>Ouvrir node_modules et paniquer devant les milliers de dossiers : on n'y entre jamais, c'est l'entrepôt.</li><li>Modifier des fichiers au hasard en espérant tomber juste : on s'oriente d'abord, on modifie ensuite.</li><li>Demander à l'IA « fais-moi l'application » d'un coup au lieu de donner le découpage morceau par morceau.</li></ul></div><div class="lesson-prompt"><div class="lesson-prompt-head">Prompt IA de la séance — à copier tel quel</div><div class="lesson-prompt-text">Voici l&#x27;arborescence de mon projet : [coller la liste des dossiers/fichiers]. Explique le rôle de chaque dossier, dis-moi par où commence l&#x27;exécution, et quel fichier ouvrir pour modifier [X].</div></div>
+    <div class="memo">
+      <div class="memo-title">Mémo de la séance — la carte d'un projet</div>
+      <table>
+        <tr><td>package.json</td><td>La fiche d'identité : nom du projet + liste des dépendances.</td></tr>
+        <tr><td>node_modules/</td><td>L'entrepôt des dépendances. On n'y touche jamais, on ne l'envoie jamais.</td></tr>
+        <tr><td>src/</td><td>VOTRE code : c'est ici qu'on travaille.</td></tr>
+        <tr><td>index.html → main.jsx → App.jsx</td><td>Le chemin d'entrée : par où tout commence.</td></tr>
+        <tr><td>src/components/</td><td>Les morceaux d'interface réutilisables.</td></tr>
+        <tr><td>.env</td><td>Les secrets (mots de passe, clés). Jamais sur GitHub.</td></tr>
+        <tr><td>README.md</td><td>Le guide du projet pour les visiteurs.</td></tr>
+        <tr><td>npm install</td><td>Télécharger les dépendances du projet.</td></tr>
+        <tr><td>npm run dev</td><td>Lancer le projet sur son ordinateur.</td></tr>
+      </table>
+    </div>
+
+    <div class="oto">
+      <strong>Questions one-to-one (validation orale)</strong>
+      <ol>
+        <li>Je te donne un projet inconnu : quel fichier ouvres-tu en premier, et pourquoi ?</li>
+        <li>À quoi sert package.json ? Et node_modules ?</li>
+        <li>Pourquoi le fichier .env ne doit-il jamais partir sur GitHub ?</li>
+        <li>Explique-moi le découpage de TON application : écrans → blocs → données/actions.</li>
+      </ol>
+      <p>Si vous savez répondre aux 4 questions sans hésiter, la séance est acquise.</p>
+    </div>
+  </div>
+</section>
+<div class="complete-wrap" id="complete-slot"></div>
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

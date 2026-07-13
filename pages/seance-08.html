@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Séance 08 / 15 — React — les composants. Niveau Intermédiaire · 2h de pratique · Semaine 4 — Le cœur de la méthode.">
+<meta property="og:title" content="Séance 08 — React — les composants">
+<meta property="og:description" content="Séance 08 / 15 — React — les composants. Niveau Intermédiaire · 2h de pratique · Semaine 4 — Le cœur de la méthode.">
+<meta property="og:type" content="article">
+<title>Séance 08 — React — les composants — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="seance-08" data-root="../" class="has-hero">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Séance 08 · Intermédiaire</span>
+    </div>
+    <div class="wrap">
+      <div class="lesson-hero" style="--mod:var(--c-react)">
+        <div class="lh-breadcrumb"><a href="../index.html">Accueil</a> › <a href="../index.html#programme">Semaine 4 — Le cœur de la méthode</a> › Séance 08</div>
+        <h1>React — les composants</h1>
+        <div class="lh-meta">
+          <span class="lh-chip"><b>Séance 08</b> / 15</span>
+          <span class="lh-chip">Pratique : <b>2h</b></span>
+          <span class="lh-chip">Lecture : <b>~5 min</b></span>
+          <span class="lh-chip diff-intermediaire">Niveau : <b>Intermédiaire</b></span>
+        </div>
+        <div class="lh-prereq"><b>Prérequis</b>Séances 5 (tableaux d'objets) et 7 (boucle IA).</div>
+        <div class="lh-objectives"><b>À la fin de cette séance, vous saurez</b><ul><li>Expliquer ce qu'est un composant et ce que sont les props</li><li>Lire du JSX : accolades, className, élément racine unique</li><li>Afficher une liste avec .map() et expliquer la prop key</li><li>Découper un écran en composants nommés</li></ul></div>
+      </div>
+      <section class="session" id="s8" style="--mod:var(--c-react)">
+  <div class="session-head">
+    <span class="session-num">SÉANCE 08</span>
+    <h2>React — penser en composants</h2>
+    <span class="session-dur">2h</span>
+  </div>
+  <div class="session-body">
+    <div class="essentiel"><strong>Le minimum à comprendre</strong>
+    React est ce que l'IA génère par défaut pour toute interface. Trois idées suffisent : une interface se découpe en <b>composants</b> (des blocs réutilisables), un composant est <b>une fonction qui retourne de l'interface</b>, et les données descendent du parent vers l'enfant grâce aux <b>props</b>. Avec ça, vous savez lire 80% de n'importe quel projet React.</div>
+
+    <div class="analogie"><strong>L'image mentale — les briques de construction</strong>
+    Une interface React est un assemblage de briques : chaque composant est une brique fabriquée une fois et réutilisée partout (<code>&lt;CarteProduit /&gt;</code> posée 50 fois pour 50 produits). Les <b>props</b> sont les réglages qu'on donne à la brique au moment de la poser : <code>&lt;CarteProduit nom="Pain" prix={4} /&gt;</code> se lit comme un appel de fonction qui dessine une carte avec ces valeurs.</div>
+
+    <h3 id="deroule">Déroulé</h3>
+    <table>
+      <tr><th>Durée</th><th>Contenu</th></tr>
+      <tr><td class="t">15 min</td><td><b>Pourquoi React</b> — le problème qu'il résout : l'interface se met à jour toute seule quand les données changent. Plus besoin de toucher au DOM à la main. Créer le projet : <code>npm create vite@latest</code>, visite rapide du dossier créé (retrouvailles avec la séance 6).</td></tr>
+      <tr><td class="t">25 min</td><td><b>Lire du JSX</b> — du HTML écrit dans le JavaScript. Les différences à connaître : <code>className</code> au lieu de class, les accolades <code>{montant}</code> pour afficher une donnée, un seul élément racine. Une liste affichée avec <code>.map()</code> : les lignes de votre "tableur" (séance 5) deviennent des cartes à l'écran — c'est le même verbe.</td></tr>
+      <tr><td class="t">30 min</td><td><b>Composants & props</b> — découper un écran en composants : exercice au feutre sur une capture d'écran réelle (où sont les frontières ?). Passer des données du parent à l'enfant avec les props. Les composants dans des composants. Et la prop <code>key</code> dans les listes : celle que l'IA met toujours, et qu'il faut savoir expliquer.</td></tr>
+      <tr><td class="t">50 min</td><td><b>Atelier fil rouge</b> — avec la boucle de la séance 7 : faire générer le premier écran de votre application (la liste de vos éléments, alimentée par votre jeu de données de la séance 5). Lire le code composant par composant. Suivre le trajet d'une donnée précise, du tableau jusqu'à l'écran. Puis personnaliser.</td></tr>
+    </table>
+
+    <h3 id="exercices">Exercices</h3>
+    <ol class="exos">
+      <li><strong>Découpage visuel <span class="tag solo">Solo</span></strong>
+        <em>1) Prendre une capture d'écran d'un vrai site (une liste de produits, par exemple). 2) Dessiner au feutre les frontières des composants. 3) Donner un nom à chaque composant. 4) Comparer avec le voisin : il n'y a pas UNE bonne réponse, mais il y a des mauvaises.</em></li>
+      <li><strong>Suivre une donnée <span class="tag solo">Solo</span></strong>
+        <em>Dans le code généré : choisir une donnée précise (exemple : "le montant 250") et pointer avec le doigt chaque étape de son trajet, du tableau de données jusqu'à la balise qui l'affiche.</em></li>
+      <li><strong>Modifier une prop <span class="tag solo">Solo</span></strong>
+        <em>1) Ajouter une propriété à vos données (exemple : une date). 2) La faire apparaître sur les cartes en modifiant le code à la main, sans IA. Deux fichiers à toucher : celui qui passe la prop, celui qui l'affiche.</em></li>
+      <li><strong>La carte réutilisée <span class="tag ia">Avec IA</span> <span class="tag maison">Maison</span></strong>
+        <em>1) Demander à l'IA d'extraire un composant <code>Carte</code> réutilisable depuis votre écran. 2) L'utiliser à deux endroits avec des props différentes. 3) Relire le diff : qu'est-ce qui a bougé, et pourquoi ?</em></li>
+      <li><strong>Casser pour comprendre <span class="tag maison">Maison</span></strong>
+        <em>1) Retirer la prop <code>key</code> d'une liste. 2) Lire l'avertissement qui apparaît dans la console. 3) La remettre. 4) Demander à l'IA pourquoi cette prop existe.</em></li>
+    </ol>
+
+    <div class="ia-box"><strong>Réflexe IA de la séance</strong><i>« Découpe cet écran en composants React et explique le rôle de chacun AVANT d'écrire le code. »</i> — le plan d'abord, le code ensuite.</div>
+    <div class="livrable"><b>Livrables :</b> le premier écran React de votre application, avec vos vraies données · le découpage en composants noté dans <code>ARCHITECTURE.md</code>.</div>
+
+    <div class="pitfalls"><strong>Pièges de débutant — à éviter cette semaine</strong><ul><li>Oublier la prop key dans une liste (React vous le reprochera dans la console).</li><li>Essayer de modifier une prop dans le composant enfant : les props descendent, elles ne remontent pas.</li><li>Écrire class au lieu de className dans le JSX.</li></ul></div><div class="lesson-prompt"><div class="lesson-prompt-head">Prompt IA de la séance — à copier tel quel</div><div class="lesson-prompt-text">Découpe cet écran en composants React : [décrire l&#x27;écran ou coller la maquette]. Explique le rôle de chaque composant et les props qu&#x27;il reçoit, AVANT d&#x27;écrire le moindre code.</div></div>
+    <div class="memo">
+      <div class="memo-title">Mémo de la séance — React : composants & props</div>
+      <table>
+        <tr><td>function Carte(props) { return &lt;div&gt;...&lt;/div&gt; }</td><td>Un composant = une fonction qui retourne de l'interface.</td></tr>
+        <tr><td>&lt;Carte nom="Pain" prix={4} /&gt;</td><td>Utiliser le composant en lui passant des props.</td></tr>
+        <tr><td>{props.nom} ou {nom}</td><td>Afficher une prop dans le JSX.</td></tr>
+        <tr><td>className="carte"</td><td>La classe CSS en JSX (pas "class").</td></tr>
+        <tr><td>{liste.map(item => &lt;Carte key={item.id} ... /&gt;)}</td><td>Afficher une liste : une carte par ligne de données.</td></tr>
+        <tr><td>key={item.id}</td><td>L'identifiant unique que React exige dans les listes.</td></tr>
+        <tr><td>npm create vite@latest</td><td>Créer un nouveau projet React.</td></tr>
+        <tr><td>npm run dev</td><td>Lancer le projet en local.</td></tr>
+      </table>
+    </div>
+
+    <div class="oto">
+      <strong>Questions one-to-one (validation orale)</strong>
+      <ol>
+        <li>C'est quoi un composant ? Donne un exemple tiré de ton application.</li>
+        <li>À quoi servent les props ? Dans quel sens voyagent-elles ?</li>
+        <li>Que fait cette ligne : <code>{depenses.map(d => &lt;Carte montant={d.montant} /&gt;)}</code> ?</li>
+        <li>Montre-moi dans ton code le trajet d'une donnée, du tableau jusqu'à l'écran.</li>
+      </ol>
+      <p>Si vous savez répondre aux 4 questions sans hésiter, la séance est acquise.</p>
+    </div>
+  </div>
+</section>
+<div class="complete-wrap" id="complete-slot"></div>
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

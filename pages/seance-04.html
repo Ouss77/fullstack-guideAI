@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Séance 04 / 15 — JavaScript — la logique. Niveau Débutant · 2h de pratique · Semaine 2 — Sécurité &amp; logique.">
+<meta property="og:title" content="Séance 04 — JavaScript — la logique">
+<meta property="og:description" content="Séance 04 / 15 — JavaScript — la logique. Niveau Débutant · 2h de pratique · Semaine 2 — Sécurité &amp; logique.">
+<meta property="og:type" content="article">
+<title>Séance 04 — JavaScript — la logique — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="seance-04" data-root="../" class="has-hero">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Séance 04 · Débutant</span>
+    </div>
+    <div class="wrap">
+      <div class="lesson-hero" style="--mod:var(--c-js)">
+        <div class="lh-breadcrumb"><a href="../index.html">Accueil</a> › <a href="../index.html#programme">Semaine 2 — Sécurité & logique</a> › Séance 04</div>
+        <h1>JavaScript — la logique</h1>
+        <div class="lh-meta">
+          <span class="lh-chip"><b>Séance 04</b> / 15</span>
+          <span class="lh-chip">Pratique : <b>2h</b></span>
+          <span class="lh-chip">Lecture : <b>~5 min</b></span>
+          <span class="lh-chip diff-debutant">Niveau : <b>Débutant</b></span>
+        </div>
+        <div class="lh-prereq"><b>Prérequis</b>Séance 1. Aucune expérience de programmation nécessaire.</div>
+        <div class="lh-objectives"><b>À la fin de cette séance, vous saurez</b><ul><li>Lire une fonction de 20 lignes et raconter ce qu'elle fait</li><li>Expliquer variables, conditions, boucles et fonctions avec l'image de la recette</li><li>Lire une fonction fléchée (=>) sans être dérouté</li><li>Vérifier une hypothèse avec console.log</li></ul></div>
+      </div>
+      <section class="session" id="s4" style="--mod:var(--c-js)">
+  <div class="session-head">
+    <span class="session-num">SÉANCE 04</span>
+    <h2>JavaScript — la logique du code</h2>
+    <span class="session-dur">2h</span>
+  </div>
+  <div class="session-body">
+    <div class="essentiel"><strong>Le minimum à comprendre</strong>
+    L'objectif de cette séance : lire une fonction de 20 lignes écrite par l'IA et raconter à voix haute ce qu'elle fait. La logique du code tient en cinq briques : les variables, les conditions, les boucles, les fonctions, et l'ordre des instructions. Pas d'algorithmes de concours. Pas de notions anciennes. Jamais.</div>
+
+    <div class="analogie"><strong>L'image mentale — la recette de cuisine</strong>
+    Un programme est une recette : des instructions exécutées dans l'ordre. Une <b>variable</b> est un bol avec une étiquette où on pose quelque chose (<code>let total = 0</code>). Une <b>condition</b> est un choix ("si la pâte colle, ajouter de la farine"). Une <b>boucle</b> est un geste répété ("pour chaque œuf, le casser"). Une <b>fonction</b> est une sous-recette réutilisable qu'on appelle par son nom ("préparer la sauce") : on lui donne des ingrédients (les paramètres) et elle rend un résultat (<code>return</code>).</div>
+
+    <h3 id="deroule">Déroulé</h3>
+    <table>
+      <tr><th>Durée</th><th>Contenu</th></tr>
+      <tr><td class="t">30 min</td><td><b>Les briques de base</b> — les variables (<code>let</code> pour ce qui change, <code>const</code> pour ce qui ne change pas), les trois types du quotidien (texte, nombre, vrai/faux), les conditions <code>if/else</code> avec la comparaison <code>===</code>, les boucles <code>for</code> et <code>for...of</code>. Assembler du texte avec <code>`Bonjour ${nom}`</code>. Chaque brique est montrée avec un exemple du projet fil rouge, jamais avec un exemple abstrait.</td></tr>
+      <tr><td class="t">30 min</td><td><b>Les fonctions</b> — la forme classique <code>function calculer(a, b) { return a + b }</code> et la forme flèche <code>const calculer = (a, b) => a + b</code>. Il faut savoir <b>lire</b> la deuxième, car l'IA l'écrit partout. L'idée à retenir : une fonction = un nom qui dit ce qu'elle fait + des entrées + une sortie. C'est tout.</td></tr>
+      <tr><td class="t">45 min</td><td><b>Atelier lecture de code</b> — le cœur de la séance. 6 extraits réels écrits par une IA : calcul d'un total, vérification d'un email, formatage d'une date, recherche dans une liste… Pour chaque extrait : lire en silence, deviner ce qu'il fait, l'expliquer à son voisin, puis vérifier dans la console. On apprend à lire le code comme une langue : en pratiquant sur de vrais textes.</td></tr>
+      <tr><td class="t">15 min</td><td><b>Modifier du code existant</b> — prendre deux extraits et changer leur comportement (changer la devise, changer une règle de validation) sans tout réécrire. Modifier, c'est ce que vous ferez le plus souvent avec l'IA.</td></tr>
+    </table>
+
+    <h3 id="exercices">Exercices</h3>
+    <ol class="exos">
+      <li><strong>Deviner avant d'exécuter <span class="tag solo">Solo</span></strong>
+        <em>4 petites fonctions sont fournies. Pour chacune : 1) écrire sur papier ce qu'elle retourne pour une entrée donnée (ex. : que retourne <code>calculerTotal([10, 20, 5])</code> ?). 2) Vérifier dans la console. 3) Compter ses points sur 4.</em></li>
+      <li><strong>Trouver l'intrus <span class="tag solo">Solo</span></strong>
+        <em>3 fonctions sont fournies. Une seule contient un petit bug logique (par exemple un <code>&lt;</code> à la place d'un <code>&lt;=</code>). La trouver juste en lisant, sans exécuter.</em></li>
+      <li><strong>Écrire pour son projet <span class="tag solo">Solo</span></strong>
+        <em>Écrire à la main (une des rares fois !) une fonction utile à votre application. Exemple pour un suivi de dépenses : <code>calculerTotal(depenses)</code> qui additionne tous les montants. Ensuite : demander à l'IA de critiquer votre fonction et comparer sa version avec la vôtre.</em></li>
+      <li><strong>La dictée inversée <span class="tag ia">Avec IA</span> <span class="tag maison">Maison</span></strong>
+        <em>1) Demander à l'IA 3 petites fonctions en rapport avec votre projet. 2) Sans demander d'explication, écrire au-dessus de chaque fonction un commentaire d'une phrase qui dit ce qu'elle fait. 3) Vérifier ensuite auprès de l'IA si vos phrases sont justes.</em></li>
+      <li><strong>Enrichir le glossaire <span class="tag maison">Maison</span></strong>
+        <em>Ajouter au glossaire : variable, condition, boucle, fonction, paramètre, return — avec un exemple tiré de VOTRE projet pour chacun.</em></li>
+    </ol>
+
+    <div class="ia-box"><strong>Réflexe IA de la séance</strong>Devant une ligne que vous ne comprenez pas : la copier et demander <i>« Explique-moi cette ligne comme à un débutant complet, avec une comparaison de la vie de tous les jours. »</i> Puis redire l'explication avec vos mots. Si vous n'y arrivez pas, redemander autrement.</div>
+    <div class="livrable"><b>Livrables :</b> les 6 extraits de l'atelier annotés de votre main · votre première fonction écrite, critiquée et améliorée · glossaire à jour.</div>
+
+    <div class="pitfalls"><strong>Pièges de débutant — à éviter cette semaine</strong><ul><li>Confondre = (mettre une valeur) et === (comparer deux valeurs).</li><li>Essayer de mémoriser la syntaxe par cœur : c'est le travail de l'IA, le vôtre est de comprendre la logique.</li><li>Lire le code « en diagonale » : une fonction se lit ligne par ligne, comme une recette.</li></ul></div><div class="lesson-prompt"><div class="lesson-prompt-head">Prompt IA de la séance — à copier tel quel</div><div class="lesson-prompt-text">Voici une fonction JavaScript : [coller]. Explique-la ligne par ligne comme à un débutant complet, avec une comparaison de la vie courante, puis résume ce qu&#x27;elle fait en une seule phrase.</div></div>
+    <div class="memo">
+      <div class="memo-title">Mémo de la séance — la syntaxe JavaScript de base</div>
+      <table>
+        <tr><td>let x = 5</td><td>Créer une variable qui peut changer.</td></tr>
+        <tr><td>const nom = "Sara"</td><td>Créer une variable qui ne change pas.</td></tr>
+        <tr><td>`Bonjour ${nom}`</td><td>Mettre une variable dans un texte.</td></tr>
+        <tr><td>if (x > 10) { ... } else { ... }</td><td>Faire un choix : si… sinon…</td></tr>
+        <tr><td>x === 10</td><td>Comparer (toujours avec trois =).</td></tr>
+        <tr><td>for (const item of liste) { ... }</td><td>Répéter pour chaque élément d'une liste.</td></tr>
+        <tr><td>function calculer(a, b) { return a + b }</td><td>Une fonction : entrées → résultat.</td></tr>
+        <tr><td>const calculer = (a, b) => a + b</td><td>La même fonction, écrite en version courte (flèche).</td></tr>
+        <tr><td>console.log(x)</td><td>Afficher une valeur dans la console (pour vérifier).</td></tr>
+      </table>
+    </div>
+
+    <div class="oto">
+      <strong>Questions one-to-one (validation orale)</strong>
+      <ol>
+        <li>Quelle est la différence entre let et const ?</li>
+        <li>Lis-moi cette fonction flèche et dis-moi ce qu'elle fait : <code>const double = (n) => n * 2</code></li>
+        <li>À quoi sert le mot return dans une fonction ?</li>
+        <li>Voici une fonction de 10 lignes : raconte-moi ce qu'elle fait, ligne par ligne.</li>
+      </ol>
+      <p>Si vous savez répondre aux 4 questions sans hésiter, la séance est acquise.</p>
+    </div>
+  </div>
+</section>
+<div class="complete-wrap" id="complete-slot"></div>
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

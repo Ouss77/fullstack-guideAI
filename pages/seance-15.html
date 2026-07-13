@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Séance 15 / 15 — Déploiement &amp; autonomie. Niveau Débutant · 2h de pratique · Semaine 8 — En ligne.">
+<meta property="og:title" content="Séance 15 — Déploiement &amp; autonomie">
+<meta property="og:description" content="Séance 15 / 15 — Déploiement &amp; autonomie. Niveau Débutant · 2h de pratique · Semaine 8 — En ligne.">
+<meta property="og:type" content="article">
+<title>Séance 15 — Déploiement &amp; autonomie — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="seance-15" data-root="../" class="has-hero">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Séance 15 · Débutant</span>
+    </div>
+    <div class="wrap">
+      <div class="lesson-hero" style="--mod:var(--c-deploy)">
+        <div class="lh-breadcrumb"><a href="../index.html">Accueil</a> › <a href="../index.html#programme">Semaine 8 — En ligne</a> › Séance 15</div>
+        <h1>Déploiement &amp; autonomie</h1>
+        <div class="lh-meta">
+          <span class="lh-chip"><b>Séance 15</b> / 15</span>
+          <span class="lh-chip">Pratique : <b>2h</b></span>
+          <span class="lh-chip">Lecture : <b>~4 min</b></span>
+          <span class="lh-chip diff-debutant">Niveau : <b>Débutant</b></span>
+        </div>
+        <div class="lh-prereq"><b>Prérequis</b>Séances 13-14 (application terminée, testée et nettoyée).</div>
+        <div class="lh-objectives"><b>À la fin de cette séance, vous saurez</b><ul><li>Déployer le frontend puis le backend sur Vercel</li><li>Configurer les variables d'environnement en production</li><li>Dérouler la recette de production sur l'application en ligne</li><li>Présenter votre projet en 2 minutes et repartir avec un plan d'autonomie</li></ul></div>
+      </div>
+      <section class="session" id="s15" style="--mod:var(--c-deploy)">
+  <div class="session-head">
+    <span class="session-num">SÉANCE 15</span>
+    <h2>Déploiement Vercel & plan d'autonomie</h2>
+    <span class="session-dur">2h</span>
+  </div>
+  <div class="session-body">
+    <div class="essentiel"><strong>Le minimum à comprendre</strong>
+    Mettre son application en ligne — l'aboutissement ! Comprendre la chaîne : GitHub → Vercel → une adresse publique, remise à jour automatiquement à chaque push. Puis repartir avec une méthode claire pour continuer seul : c'est la vraie mesure de réussite de cette formation.</div>
+
+    <div class="analogie"><strong>L'image mentale — l'imprimeur automatique</strong>
+    Vercel est un imprimeur abonné à votre GitHub : à chaque push, il récupère la dernière version, la construit et la publie à votre adresse. Vous n'envoyez jamais rien à la main : vous poussez sur GitHub, le reste suit. Les secrets (la chaîne de connexion) se donnent à Vercel dans ses réglages — jamais dans le code.</div>
+
+    <h3 id="deroule">Déroulé</h3>
+    <table>
+      <tr><th>Durée</th><th>Contenu</th></tr>
+      <tr><td class="t">25 min</td><td><b>Déployer le frontend</b> — connecter le dépôt GitHub à Vercel, premier déploiement, l'adresse publique. Puis la démonstration magique : une modification, un push, et Vercel remet tout en ligne tout seul en une minute.</td></tr>
+      <tr><td class="t">25 min</td><td><b>Déployer le backend</b> — l'API Express sur Vercel (configuration fournie clé en main et expliquée), les variables d'environnement (la chaîne Atlas) dans les réglages Vercel, et la mise à jour de l'adresse de l'API côté frontend. La base reste sur Atlas : rien à déplacer côté données.</td></tr>
+      <tr><td class="t">35 min</td><td><b>Finalisation & recette de production</b> — tester l'application en ligne depuis son téléphone (le grand moment), dérouler la checklist : les 4 opérations fonctionnent en ligne, les erreurs s'affichent proprement, aucun secret n'est visible. Corriger les derniers accrocs — le déploiement en révèle toujours. Soigner le README final : description, capture, lien public.</td></tr>
+      <tr><td class="t">25 min</td><td><b>Démonstrations</b> — chacun présente son application en 2 minutes : ce qu'elle fait, la fonctionnalité dont il est fier, le bug le plus difficile et comment il l'a trouvé. Savoir raconter son projet est aussi une compétence.</td></tr>
+      <tr><td class="t">10 min</td><td><b>Le plan d'autonomie</b> — lecture commentée des deux dernières sections de ce guide : comment apprendre seul, et quelles technologies viser ensuite. Dernier conseil : la prochaine application commence la semaine prochaine, pas "un jour".</td></tr>
+    </table>
+
+    <h3 id="exercices">Exercices</h3>
+    <ol class="exos">
+      <li><strong>La recette croisée <span class="tag solo">Solo</span></strong>
+        <em>Tester l'application EN LIGNE d'un binôme avec sa checklist : 1) essayer les 4 opérations. 2) Essayer de la casser gentiment (champs vides, valeurs absurdes). 3) Rapporter les trouvailles avec bienveillance.</em></li>
+      <li><strong>La modification en production <span class="tag solo">Solo</span></strong>
+        <em>1) Changer un texte dans le code. 2) Commit + push. 3) Chronométrer le temps jusqu'à la mise à jour en ligne. Le déploiement continu, vécu en vrai.</em></li>
+      <li><strong>Le pitch écrit <span class="tag maison">Maison</span></strong>
+        <em>Écrire dans le README les 5 lignes de présentation : le problème, la solution, les technologies, le lien public, une capture. Votre premier projet de portfolio est né.</em></li>
+    </ol>
+
+    <div class="livrable"><b>Livrable final :</b> votre application personnelle, en ligne sur Vercel, utilisable depuis n'importe où, avec son dépôt GitHub propre (README, historique de commits parlant, ARCHITECTURE.md, glossaire) — construite par vous, avec l'IA, en comprenant chaque étage.</div>
+
+    <div class="note"><strong>Important — votre API sera publique</strong>Une fois en ligne, votre API n'a aucune authentification : toute personne qui trouve l'adresse peut lire et écrire dans votre base. Règle absolue : <b>aucune donnée sensible</b> (pas de mots de passe, pas d'informations personnelles d'autres personnes). Pour ajouter une protection simple : annexe <a href="securite-api.html">Sécuriser son API</a>.</div><div class="pitfalls"><strong>Pièges de débutant — à éviter cette semaine</strong><ul><li>Pousser le fichier .env sur GitHub dans la précipitation du dernier jour.</li><li>Oublier de recopier la chaîne Atlas dans les réglages Vercel : l'API en ligne ne trouvera pas la base.</li><li>Tester seulement en local : le déploiement révèle toujours un ou deux accrocs — c'est normal.</li></ul></div><div class="lesson-prompt"><div class="lesson-prompt-head">Prompt IA de la séance — à copier tel quel</div><div class="lesson-prompt-text">Mon application React + Express + MongoDB fonctionne en local. Guide-moi étape par étape pour la déployer sur Vercel, en me disant quoi vérifier après chaque étape avant de passer à la suivante.</div></div>
+    <div class="memo">
+      <div class="memo-title">Mémo de la séance — mettre en ligne</div>
+      <table>
+        <tr><td>1. Pousser sur GitHub</td><td>Le code doit être à jour sur le dépôt.</td></tr>
+        <tr><td>2. Connecter le dépôt à Vercel</td><td>Une fois, sur vercel.com : "Import project".</td></tr>
+        <tr><td>3. Régler les variables d'environnement</td><td>La chaîne Atlas, dans les réglages Vercel — jamais dans le code.</td></tr>
+        <tr><td>4. Déployer</td><td>Vercel construit et publie : vous recevez une adresse publique.</td></tr>
+        <tr><td>5. Ensuite : push = mise à jour</td><td>Chaque push redéploie automatiquement. C'est le déploiement continu.</td></tr>
+        <tr><td>Recette de production</td><td>Tester les 4 opérations en ligne + vérifier qu'aucun secret n'est visible.</td></tr>
+      </table>
+    </div>
+
+    <div class="oto">
+      <strong>Questions one-to-one (validation orale)</strong>
+      <ol>
+        <li>Explique-moi la chaîne complète : de ton code jusqu'à l'adresse publique.</li>
+        <li>Que se passe-t-il quand tu fais un push, maintenant que Vercel est branché ?</li>
+        <li>Où as-tu mis la chaîne de connexion Atlas pour la production ?</li>
+        <li>Présente-moi ton application en 2 minutes, comme à un ami.</li>
+      </ol>
+      <p>Si vous savez répondre aux 4 questions sans hésiter : félicitations, la formation est acquise.</p>
+    </div>
+  </div>
+</section>
+<div class="complete-wrap" id="complete-slot"></div>
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Annexe de la formation — Sécuriser son API avant la mise en ligne.">
+<meta property="og:title" content="Sécuriser son API avant la mise en ligne">
+<meta property="og:description" content="Annexe de la formation — Sécuriser son API avant la mise en ligne.">
+<meta property="og:type" content="article">
+<title>Sécuriser son API avant la mise en ligne — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="securite-api" data-root="../">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Sécuriser son API avant la mise en ligne</span>
+    </div>
+    <div class="wrap">
+
+<div class="chapter">
+  <div class="eyebrow">Annexe · à lire avant la séance 15</div>
+  <h2>Sécuriser son API avant la mise en ligne</h2>
+  <p class="intro">Une fois déployée, votre API est accessible par n'importe qui sur Internet — et telle que construite pendant la formation, elle n'a <b>aucune authentification</b>. Ce n'est pas un défaut du cours : c'est un choix de simplicité, acceptable pour une liste personnelle. Mais il faut le savoir, et respecter les règles ci-dessous.</p>
+
+  <div class="warn"><b>La règle absolue : aucune donnée sensible.</b> Pas de mots de passe, pas de numéros de carte ou de documents d'identité, pas d'informations personnelles concernant d'autres personnes. Toute personne qui devine l'adresse de votre API peut lire, modifier et supprimer son contenu.</div>
+
+  <h4>Le minimum vital (déjà couvert par la formation)</h4>
+  <div class="checklist">
+    <li><b>Les secrets dans .env</b> — la chaîne de connexion Atlas n'apparaît ni dans le code, ni sur GitHub (séance 12).</li>
+    <li><b>Valider les entrées côté serveur</b> — le schéma Mongoose (champs obligatoires, types) est votre première barrière : une requête invalide est rejetée.</li>
+    <li><b>Ne renvoyer que le nécessaire</b> — votre API ne doit exposer que les champs utiles à l'écran, rien de plus.</li>
+  </div>
+
+  <h4>Un cran au-dessus : la clé API simple (optionnel, 20 minutes)</h4>
+  <p>Le principe : le serveur n'accepte que les requêtes qui présentent un mot de passe partagé, envoyé dans un en-tête. Ce n'est pas une vraie authentification (tous les utilisateurs partagent la même clé), mais cela ferme la porte aux curieux. Côté serveur, un middleware placé avant vos routes :</p>
+  <div class="kit-code">// server.js — à placer AVANT vos routes
+app.use((req, res, next) => {
+  if (req.headers['x-api-key'] !== process.env.API_KEY) {
+    return res.status(401).json({ erreur: 'Accès refusé' });
+  }
+  next(); // clé correcte : la requête continue vers les routes
+});</div>
+  <p>La clé est une longue chaîne aléatoire, rangée dans <code>.env</code> (<code>API_KEY=...</code>) et dans les réglages Vercel — jamais dans le code. Côté frontend, chaque fetch l'envoie : <code>fetch(url, {{ headers: {{ 'x-api-key': '...' }} }})</code>. Attention à la limite : la clé est visible dans le code du frontend — c'est un verrou de porte d'entrée, pas un coffre-fort.</p>
+
+  <div class="lesson-prompt"><div class="lesson-prompt-head">Prompt à copier pour l'implémenter</div><div class="lesson-prompt-text">Mon API Express est déployée et publique. Ajoute une protection par clé API simple : un middleware qui vérifie l'en-tête x-api-key contre process.env.API_KEY et répond 401 sinon. Montre-moi aussi la modification à faire côté React dans mes fetch, et rappelle-moi où déclarer la clé sur Vercel. Explique chaque étape.</div></div>
+
+  <h4>Et la vraie authentification ?</h4>
+  <p>Des comptes utilisateurs, des mots de passe hachés, des sessions ou des jetons (JWT) : c'est l'étape suivante logique après la formation — et un excellent premier grand projet d'approfondissement. Deux conseils : ne l'improvisez jamais (suivez un guide reconnu ou utilisez un service dédié comme Auth0 ou Clerk), et exigez de l'IA qu'elle explique chaque décision de sécurité au lieu de coller son code les yeux fermés.</p>
+</div>
+
+
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

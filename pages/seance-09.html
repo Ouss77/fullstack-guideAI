@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Séance 09 / 15 — React — l&#x27;état. Niveau Intermédiaire · 2h de pratique · Semaine 5 — React en profondeur.">
+<meta property="og:title" content="Séance 09 — React — l&#x27;état">
+<meta property="og:description" content="Séance 09 / 15 — React — l&#x27;état. Niveau Intermédiaire · 2h de pratique · Semaine 5 — React en profondeur.">
+<meta property="og:type" content="article">
+<title>Séance 09 — React — l&#x27;état — Guide Développement Web assisté par IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%237C3AED'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script>/* Applique le thème avant le premier rendu (pas de flash) */
+(function(){try{var t=JSON.parse(localStorage.getItem('gfw:theme'));if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+</head>
+<body data-page="seance-09" data-root="../" class="has-hero">
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><!-- généré par js/main.js --></aside>
+  <div class="main">
+    <div class="topbar">
+      <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar">☰ Sommaire</button>
+      <span class="topbar-title">Séance 09 · Intermédiaire</span>
+    </div>
+    <div class="wrap">
+      <div class="lesson-hero" style="--mod:var(--c-react)">
+        <div class="lh-breadcrumb"><a href="../index.html">Accueil</a> › <a href="../index.html#programme">Semaine 5 — React en profondeur</a> › Séance 09</div>
+        <h1>React — l&#x27;état</h1>
+        <div class="lh-meta">
+          <span class="lh-chip"><b>Séance 09</b> / 15</span>
+          <span class="lh-chip">Pratique : <b>2h</b></span>
+          <span class="lh-chip">Lecture : <b>~4 min</b></span>
+          <span class="lh-chip diff-intermediaire">Niveau : <b>Intermédiaire</b></span>
+        </div>
+        <div class="lh-prereq"><b>Prérequis</b>Séance 8 (composants et props).</div>
+        <div class="lh-objectives"><b>À la fin de cette séance, vous saurez</b><ul><li>Expliquer useState avec l'image du tableur vivant</li><li>Lire et écrire un formulaire contrôlé (onChange, onSubmit)</li><li>Respecter l'immutabilité : nouvelle liste, jamais de push sur l'état</li><li>Lire les deux formes d'affichage conditionnel (ternaire et &&)</li></ul></div>
+      </div>
+      <section class="session" id="s9" style="--mod:var(--c-react)">
+  <div class="session-head">
+    <span class="session-num">SÉANCE 09</span>
+    <h2>React — l'état, ou comment l'interface vit</h2>
+    <span class="session-dur">2h</span>
+  </div>
+  <div class="session-body">
+    <div class="essentiel"><strong>Le minimum à comprendre</strong>
+    Le concept le plus important de React : l'<b>état</b> (<code>useState</code>). Comprendre que l'interface se redessine toute seule quand l'état change, c'est comprendre pourquoi le code React est écrit comme il est — et savoir où chercher quand "ça ne se met pas à jour".</div>
+
+    <div class="analogie"><strong>L'image mentale — le tableur vivant</strong>
+    React marche comme un tableur : quand la cellule B2 change, toutes les formules qui l'utilisent se recalculent toutes seules. L'état est la cellule ; l'affichage est la formule. On ne modifie jamais l'affichage directement : on change la donnée, et l'affichage suit. <code>setElements(...)</code> = taper une nouvelle valeur dans la cellule.</div>
+
+    <h3 id="deroule">Déroulé</h3>
+    <table>
+      <tr><th>Durée</th><th>Contenu</th></tr>
+      <tr><td class="t">35 min</td><td><b>useState</b> — lire la ligne que l'IA écrit dans chaque composant : <code>const [elements, setElements] = useState([])</code> — la valeur + sa télécommande. Le re-dessin automatique, montré en direct. La règle importante : on ne modifie jamais l'état directement. On donne une nouvelle liste (<code>setElements([...elements, nouveau])</code>), on ne rature pas l'ancienne. La majorité des bugs "ça ne se met pas à jour" viennent de là.</td></tr>
+      <tr><td class="t">25 min</td><td><b>Événements & formulaires</b> — <code>onClick</code> (au clic), <code>onChange</code> (à chaque frappe). Le formulaire contrôlé : le champ lit l'état ET écrit dans l'état. <code>onSubmit</code> et <code>preventDefault</code> (empêcher la page de se recharger). Lecture guidée d'un formulaire complet écrit par une IA.</td></tr>
+      <tr><td class="t">15 min</td><td><b>Affichage conditionnel</b> — les deux tournures que l'IA utilise tout le temps : le ternaire <code>{condition ? A : B}</code> ("si… alors… sinon…") et le garde <code>{liste.length === 0 && "Liste vide"}</code> ("affiche seulement si…"). Savoir les lire à voix haute.</td></tr>
+      <tr><td class="t">45 min</td><td><b>Atelier fil rouge</b> — avec la boucle IA : ajouter le formulaire d'ajout à votre application (nouvel élément avec tous ses champs) et la suppression d'un élément. Après la livraison : lister tous les <code>useState</code> et suivre le trajet complet : saisie → état → affichage.</td></tr>
+    </table>
+
+    <h3 id="exercices">Exercices</h3>
+    <ol class="exos">
+      <li><strong>La carte des états <span class="tag solo">Solo</span></strong>
+        <em>Dans le code livré : 1) trouver tous les <code>useState</code>. 2) Pour chacun, écrire : ce qu'il stocke, et quels endroits de l'écran l'utilisent. Exemple : "elements → la liste des dépenses → utilisé par les cartes et le compteur".</em></li>
+      <li><strong>Le bug classique <span class="tag solo">Solo</span></strong>
+        <em>Un composant est fourni : quand on clique sur Ajouter, la liste ne se met pas à jour (le code fait un <code>push</code> au lieu d'utiliser <code>set...</code>). 1) Diagnostiquer avec l'image du tableur. 2) Corriger. 3) Expliquer pourquoi ça marche maintenant.</em></li>
+      <li><strong>Un filtre réel <span class="tag ia">Avec IA</span></strong>
+        <em>Ajouter un filtre utile à votre application (par catégorie, par mois, par statut) : 1) écrire le prompt avec les 4 ingrédients. 2) Relire le diff. 3) Tester avec 3 valeurs différentes. 4) Commit.</em></li>
+      <li><strong>La validation <span class="tag ia">Avec IA</span> <span class="tag maison">Maison</span></strong>
+        <em>Faire ajouter une validation au formulaire : champ vide interdit, montant positif obligatoire, avec message d'erreur. Ensuite, JOUER le contrôle qualité : tester le champ vide, un montant négatif, un texte à la place d'un nombre.</em></li>
+      <li><strong>Le compteur du bas <span class="tag solo">Solo</span> <span class="tag maison">Maison</span></strong>
+        <em>Ajouter à la main (sans IA) une ligne "X éléments affichés" sous la liste. Tout est déjà dans l'état : il suffit d'afficher <code>{elements.length}</code>.</em></li>
+    </ol>
+
+    <div class="livrable"><b>Livrables :</b> l'application affiche, ajoute, supprime, filtre et valide — tout en local pour l'instant · la carte des états écrite noir sur blanc.</div>
+
+    <div class="pitfalls"><strong>Pièges de débutant — à éviter cette semaine</strong><ul><li>Faire un push directement sur l'état : l'écran ne se mettra pas à jour — c'est LE bug classique.</li><li>Modifier une variable normale et s'étonner que rien ne bouge : seul un setState redessine l'écran.</li><li>Oublier e.preventDefault() dans onSubmit : la page se recharge et tout disparaît.</li></ul></div><div class="lesson-prompt"><div class="lesson-prompt-head">Prompt IA de la séance — à copier tel quel</div><div class="lesson-prompt-text">Voici mon composant React : [coller]. Liste tous les useState, dis-moi ce que chacun stocke, et quels endroits de l&#x27;écran dépendent de chacun.</div></div>
+    <div class="memo">
+      <div class="memo-title">Mémo de la séance — React : l'état</div>
+      <table>
+        <tr><td>const [val, setVal] = useState(début)</td><td>Créer un état : la valeur + sa télécommande.</td></tr>
+        <tr><td>setVal(nouvelleValeur)</td><td>Changer l'état → l'écran se redessine tout seul.</td></tr>
+        <tr><td>setListe([...liste, nouveau])</td><td>Ajouter à une liste : nouvelle liste, jamais de push sur l'état.</td></tr>
+        <tr><td>onClick={maFonction}</td><td>Réagir à un clic.</td></tr>
+        <tr><td>onChange={e => setTexte(e.target.value)}</td><td>Réagir à la frappe dans un champ.</td></tr>
+        <tr><td>onSubmit + e.preventDefault()</td><td>Envoyer le formulaire sans recharger la page.</td></tr>
+        <tr><td>{cond ? A : B}</td><td>Afficher A si la condition est vraie, sinon B.</td></tr>
+        <tr><td>{liste.length === 0 && "Vide"}</td><td>Afficher seulement si la condition est vraie.</td></tr>
+      </table>
+    </div>
+
+    <div class="oto">
+      <strong>Questions one-to-one (validation orale)</strong>
+      <ol>
+        <li>Explique-moi useState avec l'image du tableur.</li>
+        <li>Pourquoi on écrit <code>setListe([...liste, nouveau])</code> et pas <code>liste.push(nouveau)</code> ?</li>
+        <li>Que se passe-t-il, étape par étape, quand tu tapes dans le champ du formulaire ?</li>
+        <li>La liste ne se met pas à jour après un ajout : où cherches-tu en premier ?</li>
+      </ol>
+      <p>Si vous savez répondre aux 4 questions sans hésiter, la séance est acquise.</p>
+    </div>
+  </div>
+</section>
+<div class="complete-wrap" id="complete-slot"></div>
+      <nav class="prevnext" id="prevnext" aria-label="Navigation entre les pages"></nav>
+      <p class="kbd-hint">Astuce : <kbd>←</kbd> séance précédente · <kbd>→</kbd> séance suivante · <kbd>/</kbd> rechercher</p>
+      <footer>
+        <span>Guide pédagogique · Développement web assisté par IA · 30h</span>
+        <span>Comprendre → Piloter → Construire</span>
+      </footer>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>
